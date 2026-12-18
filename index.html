@@ -1,68 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Appleday</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg: #12090b;
-      --surface: #1b0e11;
-      --surface-2: #261418;
-      --border: #381e24;
-      --accent: #a63a4b;
-      --accent-soft: #7d2b38;
-      --text: #f3e8ea;
-      --muted: #a68c91;
+      --bg: #0d0709;
+      --surface: #160c0f;
+      --surface-2: #211216;
+      --surface-3: #2b181d;
+      --border: #361d24;
+      --accent: #b83b50;
+      --accent-soft: #7f2736;
+      --text: #f5ecee;
+      --muted: #9e8389;
+      --glass: rgba(22, 12, 15, 0.84);
     }
     [data-theme="obsidian"] {
-      --bg: #0c0c0e; --surface: #151519; --surface-2: #1f1f25; --border: #2c2c35;
-      --accent: #7c6f9c; --accent-soft: #5a4f75; --text: #ededf0; --muted: #8f8f9d;
+      --bg: #0a0a0c; --surface: #131317; --surface-2: #1c1c22; --surface-3: #25252e; --border: #2c2c37;
+      --accent: #8273a8; --accent-soft: #574c75; --text: #f0f0f4; --muted: #8b8b9c; --glass: rgba(19, 19, 23, 0.86);
     }
     [data-theme="forest"] {
-      --bg: #0a100d; --surface: #111b16; --surface-2: #18261f; --border: #253b30;
-      --accent: #4c8566; --accent-soft: #36634b; --text: #e6f0ea; --muted: #88a394;
+      --bg: #080e0b; --surface: #101914; --surface-2: #17241d; --surface-3: #1f3027; --border: #263b30;
+      --accent: #4d8a69; --accent-soft: #336148; --text: #e8f2ec; --muted: #84a191; --glass: rgba(16, 25, 20, 0.86);
     }
     [data-theme="paper"] {
-      --bg: #f4efef; --surface: #ffffff; --surface-2: #ebe3e3; --border: #d9cccc;
-      --accent: #9e3b4b; --accent-soft: #7d2d3a; --text: #1f1416; --muted: #6e595d;
+      --bg: #f6f2f2; --surface: #ffffff; --surface-2: #efe8e8; --surface-3: #e5dada; --border: #dcd0d0;
+      --accent: #a6384a; --accent-soft: #852a39; --text: #1c1214; --muted: #705c60; --glass: rgba(255, 255, 255, 0.88);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      overflow: hidden; overscroll-behavior: none;
     }
-    .ad-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px 6px 18px 6px;
-    }
+    .glass { background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .ad-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .ad-surface { background: var(--surface); border: 1px solid var(--border); }
+    .ad-surface-2 { background: var(--surface-2); border: 1px solid var(--border); }
     .ad-btn {
-      background: var(--accent); color: #fff;
-      border-radius: 12px 4px 12px 4px;
+      background: var(--accent); color: #fff; border-radius: 12px;
       transition: opacity .15s, transform .1s;
     }
     .ad-btn:active { transform: scale(.97); }
-    .ad-surface { background: var(--surface); border: 1px solid var(--border); }
-    .ad-surface-2 { background: var(--surface-2); border: 1px solid var(--border); }
-    .masonry { column-count: 2; column-gap: 12px; }
-    @media (min-width: 768px) { .masonry { column-count: 3; } }
-    @media (min-width: 1100px) { .masonry { column-count: 4; } }
-    .masonry-item { break-inside: avoid; margin-bottom: 12px; }
+    .ad-input {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 12px; outline: none; transition: border-color .15s;
+    }
+    .ad-input:focus { border-color: var(--accent); }
+    .masonry { column-count: 2; column-gap: 10px; }
+    @media (min-width: 768px) { .masonry { column-count: 3; column-gap: 14px; } }
+    @media (min-width: 1120px) { .masonry { column-count: 4; } }
+    .masonry-item { break-inside: avoid; margin-bottom: 10px; }
     .hide-scroll::-webkit-scrollbar { display: none; }
     .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
-    .sidebar { transition: width .22s ease; }
+
+    /* Sliding Home Drawers */
+    #leftSidebar {
+      transition: transform .26s cubic-bezier(.22,1,.36,1), width .22s ease;
+    }
+    #leftSidebar.is-hidden { transform: translateX(-105%); pointer-events: none; }
+    #profileDock {
+      transition: transform .26s cubic-bezier(.22,1,.36,1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    #profileDock.is-hidden { transform: translateY(115%); pointer-events: none; }
+
+    .tab-underline { border-bottom: 2px solid var(--accent); color: var(--text); font-weight: 700; }
+    .tab-idle { border-bottom: 2px solid transparent; color: var(--muted); }
+    .msg-bubble { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
 <body data-theme="crimson">
 
 <!-- SPLASH SCREEN -->
-<div id="splashScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#b82020] text-white p-6 text-center">
-  <div id="splashImgWrap" class="w-44 h-44 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 mb-5 flex items-center justify-center bg-black/20">
+<div id="splashScreen" class="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#9c1d28] text-white p-6 text-center transition-opacity duration-300">
+  <div class="w-36 h-36 rounded-3xl overflow-hidden shadow-2xl border-2 border-white/25 mb-5 flex items-center justify-center bg-black/20">
     <svg viewBox="0 0 120 120" class="w-full h-full">
-      <rect width="120" height="120" fill="#c92424"/>
+      <rect width="120" height="120" fill="#a8202c"/>
       <circle cx="60" cy="54" r="34" fill="#f3e5d0"/>
       <ellipse cx="32" cy="40" rx="10" ry="15" fill="#2b1e1a" transform="rotate(-15 32 40)"/>
       <ellipse cx="88" cy="40" rx="10" ry="15" fill="#2b1e1a" transform="rotate(15 88 40)"/>
@@ -78,43 +98,43 @@
       <text x="60" y="106" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Colgate</text>
     </svg>
   </div>
-  <p id="splashText" class="text-xl font-bold tracking-wide animate-pulse">wait for it...</p>
+  <p id="splashText" class="text-base font-semibold tracking-widest uppercase opacity-90">wait for it...</p>
 </div>
 
 <!-- ANTI-RAID CAPTCHA -->
-<div id="captchaScreen" class="fixed inset-0 z-[90] hidden flex-col items-center justify-center p-5" style="background:var(--bg)">
-  <div class="ad-card w-full max-w-sm p-6 space-y-4">
+<div id="captchaScreen" class="fixed inset-0 z-[110] hidden flex-col items-center justify-center p-5" style="background:var(--bg)">
+  <div class="ad-card w-full max-w-sm p-6 space-y-4 shadow-2xl">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--surface-2)">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center ad-surface-2">
         <i data-lucide="shield-alert" class="w-5 h-5" style="color:var(--accent)"></i>
       </div>
       <div>
-        <h2 class="font-bold text-base" data-i18n="captchaTitle">Human Check</h2>
-        <p class="text-xs" style="color:var(--muted)" data-i18n="captchaSub">Anti-raid protection active</p>
+        <h2 class="font-bold text-base" data-i18n="captchaTitle">Проверка на человека</h2>
+        <p class="text-xs" style="color:var(--muted)" data-i18n="captchaSub">Защита от рейдов активна</p>
       </div>
     </div>
-    <canvas id="captchaCanvas" width="280" height="72" class="w-full rounded-lg border" style="border-color:var(--border);background:#1b0e11"></canvas>
+    <canvas id="captchaCanvas" width="280" height="72" class="w-full rounded-xl border" style="border-color:var(--border);background:#160c0f"></canvas>
     <div class="flex gap-2">
-      <input id="captchaInput" type="text" placeholder="Type code..." class="flex-1 px-3 py-2 rounded-lg text-sm outline-none ad-surface-2" />
-      <button onclick="generateCaptcha()" class="px-3 py-2 rounded-lg ad-surface-2 text-xs">↻</button>
+      <input id="captchaInput" type="text" placeholder="Код с картинки..." class="flex-1 px-3 py-2 text-sm ad-input" />
+      <button onclick="generateCaptcha()" class="px-3 py-2 rounded-xl ad-surface-2 text-sm">↻</button>
     </div>
-    <div class="text-xs" style="color:var(--muted)">
+    <div class="text-xs flex items-center justify-between" style="color:var(--muted)">
       <span id="captchaMathQ"></span>
-      <input id="captchaMathA" type="number" placeholder="?" class="w-20 ml-2 px-2 py-1 rounded ad-surface-2 outline-none text-sm" />
+      <input id="captchaMathA" type="number" placeholder="?" class="w-20 px-2.5 py-1.5 ad-input text-sm text-center" />
     </div>
     <p id="captchaErr" class="text-xs text-red-400 hidden"></p>
-    <button onclick="verifyCaptcha()" class="w-full py-2.5 font-semibold text-sm ad-btn" data-i18n="verifyBtn">Enter Site</button>
-    <p class="text-center text-xs italic pt-1" style="color:var(--muted)" data-i18n="raidBeg">please not a raid, i beg you</p>
+    <button onclick="verifyCaptcha()" class="w-full py-2.5 font-semibold text-sm ad-btn" data-i18n="verifyBtn">Войти на сайт</button>
+    <p class="text-center text-[11px] italic" style="color:var(--muted)" data-i18n="raidBeg">только не рейд, умоляю</p>
   </div>
 </div>
 
-<!-- MAIN SHELL -->
-<div id="appShell" class="flex h-[100dvh] w-full overflow-hidden">
+<!-- ==================== HOME SCREEN SHELL ==================== -->
+<div id="homeShell" class="relative w-full h-[100dvh] flex flex-col overflow-hidden">
 
-  <!-- LEFT DISCORD-STYLE SIDEBAR -->
-  <aside id="leftSidebar" class="sidebar w-[68px] shrink-0 flex flex-col items-center py-3 gap-2.5 border-r select-none z-20" style="background:var(--surface);border-color:var(--border)">
-    <button onclick="toggleSidebar()" class="w-11 h-11 rounded-2xl flex items-center justify-center ad-surface-2" title="Expand / Collapse">
-      <svg id="brandLogoSvg" viewBox="0 0 64 64" class="w-7 h-7">
+  <!-- LEFT SWIPEABLE SIDEBAR (Home Only) -->
+  <aside id="leftSidebar" class="fixed top-0 left-0 bottom-0 w-[68px] z-30 flex flex-col items-center py-3 gap-2.5 border-r select-none glass" style="border-color:var(--border)">
+    <button onclick="setSidebarVisible(false)" class="w-11 h-11 rounded-2xl flex items-center justify-center ad-surface-2" title="Скрыть панель (свайп влево)">
+      <svg viewBox="0 0 64 64" class="w-7 h-7">
         <path d="M32 14 C34 8, 38 6, 40 6" stroke="#6b4226" stroke-width="3" fill="none" stroke-linecap="round"/>
         <path d="M32 16 C18 14, 10 26, 12 40 C14 54, 24 60, 32 58 C40 60, 50 54, 52 40 C54 26, 46 14, 32 16 Z" fill="#9e242f"/>
         <circle cx="24" cy="34" r="3.2" fill="#120809"/><circle cx="40" cy="34" r="3.2" fill="#120809"/>
@@ -124,349 +144,2441 @@
       </svg>
     </button>
 
-    <button onclick="openView('home')" class="side-item w-11 h-11 rounded-xl flex items-center justify-center gap-2.5 ad-surface-2 px-2" title="Home">
-      <i data-lucide="home" class="w-5 h-5 shrink-0" style="color:var(--muted)"></i>
-      <span class="side-label hidden text-sm font-medium truncate" data-i18n="navHome">Home</span>
+    <button onclick="openView('home')" class="w-11 h-11 rounded-xl flex items-center justify-center ad-surface-2" title="Главная">
+      <i data-lucide="home" class="w-5 h-5" style="color:var(--accent)"></i>
     </button>
 
-    <button onclick="openBite()" class="side-item w-11 h-11 rounded-xl flex items-center justify-center gap-2.5 px-2 border" style="background:var(--surface-2);border-color:var(--accent-soft)" title="BITE">
-      <span class="font-black text-xs tracking-tighter shrink-0" style="color:var(--accent)">BITE</span>
-      <span class="side-label hidden text-sm font-bold truncate">BITE Feed</span>
+    <button onclick="openBite()" class="w-11 h-11 rounded-xl flex items-center justify-center border" style="background:var(--surface-2);border-color:var(--accent-soft)" title="BITE">
+      <span class="font-black text-[11px] tracking-tighter" style="color:var(--accent)">BITE</span>
     </button>
 
-    <div class="w-8 h-[1px]" style="background:var(--border)"></div>
+    <button onclick="openView('juice')" class="w-11 h-11 rounded-xl flex items-center justify-center border" style="background:var(--surface-2);border-color:var(--border)" title="Juice">
+      <span class="font-extrabold text-[10px] tracking-tight text-amber-400">JUICE</span>
+    </button>
 
-    <div id="activeChatsList" class="flex-1 w-full flex flex-col items-center gap-2 overflow-y-auto hide-scroll px-2"></div>
+    <div class="w-7 h-[1px]" style="background:var(--border)"></div>
 
-    <button onclick="openBotCreator()" class="side-item w-11 h-11 rounded-xl flex items-center justify-center gap-2.5 ad-surface-2 px-2 mb-14" title="Create Bot">
-      <i data-lucide="plus" class="w-5 h-5 shrink-0" style="color:var(--muted)"></i>
-      <span class="side-label hidden text-sm font-medium truncate" data-i18n="createBot">Create Bot</span>
+    <div id="activeChatsList" class="flex-1 w-full flex flex-col items-center gap-2 overflow-y-auto hide-scroll px-1.5"></div>
+
+    <button onclick="openBotEditor(null)" class="w-11 h-11 rounded-xl flex items-center justify-center ad-btn mb-20 shadow-lg" title="Создать бота">
+      <i data-lucide="plus" class="w-5 h-5"></i>
     </button>
   </aside>
 
-  <!-- CENTER CONTENT -->
-  <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden pb-16">
-    <header class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--surface);border-color:var(--border)">
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <h1 id="siteBrandName" class="font-extrabold text-lg tracking-tight truncate">Appleday</h1>
-          <span class="text-[11px] px-2 py-0.5 rounded-full truncate" style="background:var(--surface-2);color:var(--muted)" data-i18n="weirdoTag">not with real person, weirdo</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="openView('settings')" class="p-2 rounded-lg ad-surface-2" title="Settings">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4" style="color:var(--muted)"></i>
-        </button>
-      </div>
-    </header>
+  <!-- SUBTLE EDGE HANDLES (when panels hidden on Home) -->
+  <button id="leftEdgeHandle" onclick="setSidebarVisible(true)" class="hidden fixed left-0 top-1/2 -translate-y-1/2 z-20 w-3.5 h-16 rounded-r-full opacity-60 hover:opacity-100 flex items-center justify-center" style="background:var(--accent)"></button>
+  <button id="bottomEdgeHandle" onclick="setDockVisible(true)" class="hidden fixed bottom-1.5 left-1/2 -translate-x-1/2 z-20 w-16 h-1.5 rounded-full opacity-70 hover:opacity-100" style="background:var(--muted)"></button>
+  <button id="rightEdgeHandle" onclick="openView('juice')" class="fixed right-0 top-1/2 -translate-y-1/2 z-20 px-1 py-3 rounded-l-xl text-[9px] font-black tracking-widest uppercase opacity-65 hover:opacity-100 border-y border-l" style="background:var(--surface-2);border-color:var(--border);writing-mode:vertical-rl;color:var(--muted)" title="Свайп влево для Juice">JUICE</button>
 
-    <section id="view-home" class="flex-1 overflow-y-auto p-4 space-y-4">
-      <div class="flex gap-2">
-        <div class="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl ad-surface-2">
-          <i data-lucide="search" class="w-4 h-4" style="color:var(--muted)"></i>
-          <input id="searchInput" oninput="renderHomeFeed()" type="text" placeholder="Search bots or #hashtags..." class="w-full bg-transparent text-sm outline-none" />
-        </div>
-      </div>
-      <div id="hashtagBar" class="flex gap-2 overflow-x-auto hide-scroll pb-1"></div>
-      <div id="botGrid" class="masonry"></div>
-    </section>
+  <!-- HOME HEADER -->
+  <header id="homeHeader" class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0 glass z-10 transition-all duration-200" style="border-color:var(--border);padding-left:80px">
+    <div class="flex items-center gap-2 min-w-0">
+      <h1 id="siteBrandName" class="font-extrabold text-lg tracking-tight truncate">Appleday</h1>
+      <span id="cloudDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Firebase синхронизирован"></span>
+      <span class="text-[11px] px-2 py-0.5 rounded-full truncate hidden sm:inline" style="background:var(--surface-2);color:var(--muted)" data-i18n="weirdoTag">только не с реальным человеком, чудик</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button onclick="openView('juice')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ad-surface-2 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Juice
+      </button>
+      <button onclick="openBotEditor(null)" class="p-2 rounded-xl ad-surface-2" title="Создать бота">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+      </button>
+      <button onclick="openNotifications()" class="relative p-2 rounded-xl ad-surface-2" title="Уведомления">
+        <i data-lucide="bell" class="w-4 h-4" style="color:var(--muted)"></i>
+        <span id="headerNotifDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500"></span>
+      </button>
+    </div>
+  </header>
 
-    <section id="view-profile" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></section>
-    <section id="view-humans" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></section>
-    <section id="view-settings" class="hidden flex-1 overflow-y-auto p-4 space-y-5"></section>
-    <section id="view-admin" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></section>
+  <!-- HOME FEED -->
+  <main id="homeMain" class="flex-1 overflow-y-auto p-3.5 pb-24 space-y-3.5 transition-all duration-200" style="padding-left:80px">
+    <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl ad-surface">
+      <i data-lucide="search" class="w-4 h-4 shrink-0" style="color:var(--muted)"></i>
+      <input id="searchInput" oninput="renderHomeFeed()" type="text" placeholder="Поиск ботов, авторов, #тегов..." class="w-full bg-transparent text-sm outline-none" />
+      <button id="clearSearchBtn" onclick="document.getElementById('searchInput').value='';renderHomeFeed()" class="hidden text-xs px-1.5" style="color:var(--muted)">✕</button>
+    </div>
+
+    <div id="hashtagBar" class="flex gap-1.5 overflow-x-auto hide-scroll pb-0.5"></div>
+
+    <div id="botGrid" class="masonry"></div>
+    <div id="emptyBotsMsg" class="hidden text-center py-14 space-y-3">
+      <p class="text-sm" style="color:var(--muted)">Пока нет ботов по этому запросу.</p>
+      <button onclick="openBotEditor(null)" class="px-4 py-2 text-xs font-bold ad-btn">+ Создать первого бота</button>
+    </div>
   </main>
+
+  <!-- BOTTOM SWIPEABLE PROFILE DOCK (Home Only) -->
+  <div id="profileDock" class="fixed bottom-0 left-0 right-0 h-[66px] px-4 flex items-center justify-between border-t z-40 glass" style="border-color:var(--border)">
+    <div class="w-10 h-1 rounded-full absolute top-1.5 left-1/2 -translate-x-1/2 opacity-30" style="background:var(--muted)"></div>
+    <button onclick="handleDockProfileTap()" class="flex items-center gap-3 min-w-0 text-left flex-1 py-1">
+      <div class="relative shrink-0">
+        <img id="dockAvatar" src="" class="w-10 h-10 rounded-full object-cover border" style="border-color:var(--border)" />
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 absolute bottom-0 right-0" style="border-color:var(--surface)"></span>
+      </div>
+      <div class="min-w-0">
+        <div id="dockName" class="text-sm font-bold truncate">Гость</div>
+        <div id="dockStatus" class="text-xs truncate" style="color:var(--muted)">Нажми, чтобы войти</div>
+      </div>
+    </button>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="dockAuthBtn" onclick="openAuthModal('register')" class="px-3.5 py-2 text-xs font-bold ad-btn">Войти</button>
+      <button onclick="openNotifications()" class="relative p-2.5 rounded-xl ad-surface-2" title="Уведомления">
+        <i data-lucide="bell" class="w-4 h-4" style="color:var(--muted)"></i>
+        <span id="dockNotifBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-[10px] font-bold text-white flex items-center justify-center">0</span>
+      </button>
+      <button onclick="setDockVisible(false)" class="p-2 rounded-xl ad-surface-2" title="Скрыть шторку">
+        <i data-lucide="chevron-down" class="w-4 h-4" style="color:var(--muted)"></i>
+      </button>
+    </div>
+  </div>
 </div>
 
-<!-- BOTTOM PROFILE DOCK -->
-<div id="profileDock" class="fixed bottom-0 left-0 right-0 h-16 px-3 flex items-center justify-between border-t z-30" style="background:var(--surface);border-color:var(--border)">
-  <button onclick="toggleDockMenu()" class="flex items-center gap-2.5 min-w-0 text-left">
-    <div class="relative shrink-0">
-      <img id="dockAvatar" src="" class="w-10 h-10 rounded-full object-cover border" style="border-color:var(--border)" />
-      <span class="w-3 h-3 rounded-full bg-emerald-500 border-2 absolute -bottom-0.5 -right-0.5" style="border-color:var(--surface)"></span>
+<!-- ==================== FULLSCREEN VIEWS (NO DOCK, NO SIDEBAR) ==================== -->
+
+<!-- 1. FULLSCREEN PROFILE (Twitter / TikTok Style) -->
+<section id="view-profile" class="hidden fixed inset-0 z-50 overflow-y-auto" style="background:var(--bg)"></section>
+
+<!-- 2. FULLSCREEN BOT EDITOR (Create / Edit + Moodboard) -->
+<section id="view-bot-editor" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)"></section>
+
+<!-- 3. FULLSCREEN BOT DOSSIER -->
+<section id="view-bot-dossier" class="hidden fixed inset-0 z-50 overflow-y-auto" style="background:var(--bg)"></section>
+
+<!-- 4. FULLSCREEN RP CHAT -->
+<section id="view-rp" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)">
+  <header class="px-3 py-2.5 border-b flex items-center justify-between gap-2 shrink-0 glass" style="border-color:var(--border)">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+      <button onclick="openBotDossier(currentBotId)" class="flex items-center gap-2.5 min-w-0 text-left">
+        <img id="rpBotAvatar" src="" class="w-9 h-9 rounded-full object-cover border shrink-0" style="border-color:var(--border)" />
+        <div class="min-w-0">
+          <div id="rpBotName" class="font-bold text-sm truncate">Bot</div>
+          <div id="rpBotSub" class="text-[11px] truncate" style="color:var(--muted)">Roleplay</div>
+        </div>
+      </button>
     </div>
-    <div class="min-w-0">
-      <div id="dockName" class="text-sm font-bold truncate">Guest</div>
-      <div id="dockStatus" class="text-xs truncate" style="color:var(--muted)">Tap for menu</div>
+    <button onclick="toggleRpMenu()" class="p-2 rounded-xl ad-surface-2" title="Меню чата">
+      <i data-lucide="more-vertical" class="w-4 h-4"></i>
+    </button>
+  </header>
+
+  <div id="rpMessages" class="flex-1 overflow-y-auto p-4 space-y-3.5"></div>
+
+  <div class="p-3 border-t flex items-end gap-2 shrink-0 glass" style="border-color:var(--border);padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px))">
+    <textarea id="rpInput" rows="1" placeholder="Напиши ответ... (*действия*)" class="flex-1 px-3.5 py-2.5 text-sm resize-none max-h-32 ad-input" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+    <button onclick="sendRpMessage()" class="w-10 h-10 shrink-0 flex items-center justify-center font-bold ad-btn">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+  </div>
+</section>
+
+<!-- RP THREE DOTS DRAWER -->
+<div id="rpMenuDrawer" class="hidden fixed inset-0 z-[75] bg-black/65 flex justify-end" onclick="if(event.target===this)toggleRpMenu()">
+  <div class="w-72 max-w-[85vw] h-full p-4 space-y-3 overflow-y-auto border-l" style="background:var(--surface);border-color:var(--border)">
+    <div class="flex items-center justify-between pb-2 border-b" style="border-color:var(--border)">
+      <span class="font-bold text-sm">Опции чата</span>
+      <button onclick="toggleRpMenu()" class="p-1 text-sm">✕</button>
     </div>
-  </button>
-  <div class="flex items-center gap-2">
-    <button id="dockAuthBtn" onclick="openAuthModal('register')" class="px-3 py-1.5 text-xs font-semibold ad-btn">Sign In / Register</button>
-    <button onclick="showToast('No new notifications')" class="p-2 rounded-lg ad-surface-2">
-      <i data-lucide="bell" class="w-4 h-4" style="color:var(--muted)"></i>
+    <button onclick="openBotDossier(currentBotId);toggleRpMenu()" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-left ad-surface-2 flex items-center gap-2.5">
+      <i data-lucide="file-text" class="w-4 h-4"></i> Досье и мудборд бота
+    </button>
+    <button onclick="regenerateLastBotMsg();toggleRpMenu()" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-left ad-surface-2 flex items-center gap-2.5">
+      <i data-lucide="refresh-cw" class="w-4 h-4"></i> Перегенерировать ответ
+    </button>
+    <button onclick="resetCurrentRp();toggleRpMenu()" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-left ad-surface-2 flex items-center gap-2.5">
+      <i data-lucide="git-branch" class="w-4 h-4"></i> Новая ветка (сначала)
+    </button>
+    <div class="space-y-1.5 pt-2">
+      <label class="text-[11px] font-bold uppercase" style="color:var(--muted)">Память этого чата</label>
+      <textarea id="rpChatMemory" rows="3" placeholder="События, которые бот должен помнить в этой ветке..." class="w-full p-2.5 text-xs ad-input resize-none"></textarea>
+      <button onclick="saveRpChatMemory()" class="w-full py-2 text-xs font-bold ad-btn">Сохранить память</button>
+    </div>
+    <div class="space-y-1.5 pt-2">
+      <label class="text-[11px] font-bold uppercase" style="color:var(--muted)">Креативность (Temperature): <span id="rpTempVal">0.85</span></label>
+      <input id="rpTempRange" type="range" min="0.2" max="1.4" step="0.05" value="0.85" oninput="document.getElementById('rpTempVal').textContent=this.value;state.ai.temp=Number(this.value);saveLocal()" class="w-full accent-[var(--accent)]" />
+    </div>
+    <button onclick="exportRpChat()" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-left ad-surface-2 flex items-center gap-2.5">
+      <i data-lucide="copy" class="w-4 h-4"></i> Скопировать весь лог чата
+    </button>
+    <button onclick="deleteCurrentRpChat()" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-left text-red-400 ad-surface-2 flex items-center gap-2.5">
+      <i data-lucide="trash-2" class="w-4 h-4"></i> Удалить чат из списка
     </button>
   </div>
 </div>
 
-<!-- DOCK POPUP MENU -->
-<div id="dockMenu" class="hidden fixed bottom-16 left-3 w-64 p-2 rounded-2xl shadow-2xl z-40 space-y-1 ad-surface">
-  <button onclick="openMyProfile();toggleDockMenu()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm hover:opacity-80 text-left ad-surface-2">
-    <i data-lucide="user" class="w-4 h-4" style="color:var(--muted)"></i><span data-i18n="myPage">My Public Page</span>
-  </button>
-  <button onclick="openEditProfile();toggleDockMenu()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm hover:opacity-80 text-left ad-surface-2">
-    <i data-lucide="pencil" class="w-4 h-4" style="color:var(--muted)"></i><span data-i18n="editProfile">Edit Profile</span>
-  </button>
-  <button onclick="openView('humans');toggleDockMenu()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm hover:opacity-80 text-left ad-surface-2">
-    <i data-lucide="messages-square" class="w-4 h-4" style="color:var(--muted)"></i><span data-i18n="humanChats">People / Commissions / Support</span>
-  </button>
-  <button onclick="openView('settings');toggleDockMenu()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm hover:opacity-80 text-left ad-surface-2">
-    <i data-lucide="settings" class="w-4 h-4" style="color:var(--muted)"></i><span data-i18n="settings">Settings</span>
-  </button>
-  <button id="adminMenuBtn" onclick="openView('admin');toggleDockMenu()" class="hidden w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-left" style="background:var(--accent-soft);color:#fff">
-    <i data-lucide="crown" class="w-4 h-4"></i><span>Owner Control Center</span>
-  </button>
-  <button id="signOutBtn" onclick="signOut();toggleDockMenu()" class="hidden w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-red-400 text-left ad-surface-2">
-    <i data-lucide="log-out" class="w-4 h-4"></i><span data-i18n="signOut">Sign Out</span>
-  </button>
+<!-- LONG-PRESS MESSAGE ACTION SHEET -->
+<div id="msgActionSheet" class="hidden fixed inset-0 z-[85] bg-black/65 flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)closeMsgActions()">
+  <div class="ad-card w-full max-w-sm p-3 space-y-1.5 shadow-2xl">
+    <div class="text-[11px] font-bold uppercase px-2 py-1" style="color:var(--muted)">Действия с сообщением</div>
+    <button onclick="actionCopyMsg()" class="w-full px-3 py-2.5 rounded-xl text-sm text-left ad-surface-2 flex items-center gap-2.5"><i data-lucide="copy" class="w-4 h-4"></i> Копировать текст</button>
+    <button onclick="actionEditMsg()" class="w-full px-3 py-2.5 rounded-xl text-sm text-left ad-surface-2 flex items-center gap-2.5"><i data-lucide="pencil" class="w-4 h-4"></i> Редактировать</button>
+    <button id="actionRegenBtn" onclick="actionRegenMsg()" class="w-full px-3 py-2.5 rounded-xl text-sm text-left ad-surface-2 flex items-center gap-2.5"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Сгенерировать другой вариант</button>
+    <button onclick="actionDeleteMsg()" class="w-full px-3 py-2.5 rounded-xl text-sm text-left text-red-400 ad-surface-2 flex items-center gap-2.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Удалить</button>
+    <button onclick="closeMsgActions()" class="w-full py-2 text-xs font-semibold" style="color:var(--muted)">Отмена</button>
+  </div>
 </div>
 
-<!-- FULLSCREEN BOT DOSSIER -->
-<div id="fs-bot" class="hidden fixed inset-0 z-50 overflow-y-auto" style="background:var(--bg)"></div>
-
-<!-- FULLSCREEN RP CHAT -->
-<div id="fs-rp" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)">
-  <div class="px-3 py-2.5 border-b flex items-center justify-between shrink-0" style="background:var(--surface);border-color:var(--border)">
+<!-- 5. FULLSCREEN BITE (Redesigned Modern) -->
+<section id="view-bite" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)">
+  <header class="px-3.5 py-2.5 border-b flex items-center justify-between gap-2 shrink-0 glass" style="border-color:var(--border)">
     <div class="flex items-center gap-2.5 min-w-0">
-      <button onclick="closeFullscreen('fs-rp')" class="p-1.5 rounded-lg ad-surface-2"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-      <img id="rpBotAvatar" src="" class="w-9 h-9 rounded-full object-cover" />
-      <span id="rpBotName" class="font-bold text-sm truncate">Bot</span>
-    </div>
-    <button onclick="resetCurrentRp()" class="p-1.5 rounded-lg ad-surface-2 text-xs" title="New Branch"><i data-lucide="rotate-ccw" class="w-4 h-4" style="color:var(--muted)"></i></button>
-  </div>
-  <div id="rpMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-  <div class="p-3 border-t flex gap-2 shrink-0" style="background:var(--surface);border-color:var(--border)">
-    <textarea id="rpInput" rows="1" placeholder="Write your reply... (*actions*)" class="flex-1 px-3 py-2.5 rounded-xl text-sm outline-none resize-none ad-surface-2"></textarea>
-    <button onclick="sendRpMessage()" class="px-4 py-2 font-semibold text-sm ad-btn">↑</button>
-  </div>
-</div>
-
-<!-- FULLSCREEN HUMAN CHAT -->
-<div id="fs-human" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)">
-  <div class="w-full py-1.5 px-3 text-center text-xs font-extrabold tracking-wide bg-red-800 text-white" data-i18n="humanBanner">
-    eyes open. it's a human being!
-  </div>
-  <div class="px-3 py-2.5 border-b flex items-center gap-2.5 shrink-0" style="background:var(--surface);border-color:var(--border)">
-    <button onclick="closeFullscreen('fs-human')" class="p-1.5 rounded-lg ad-surface-2"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-    <div id="humanChatTitle" class="font-bold text-sm truncate">Human Chat</div>
-  </div>
-  <div id="humanMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-  <div class="p-3 border-t flex gap-2 shrink-0" style="background:var(--surface);border-color:var(--border)">
-    <input id="humanInput" type="text" placeholder="Message..." class="flex-1 px-3 py-2.5 rounded-xl text-sm outline-none ad-surface-2" onkeydown="if(event.key==='Enter')sendHumanMsg()" />
-    <button onclick="sendHumanMsg()" class="px-4 py-2 font-semibold text-sm ad-btn">Send</button>
-  </div>
-</div>
-
-<!-- FULLSCREEN BITE -->
-<div id="fs-bite" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)">
-  <div class="px-3 py-2.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--surface);border-color:var(--border)">
-    <div class="flex items-center gap-2">
-      <button onclick="closeFullscreen('fs-bite')" class="p-1.5 rounded-lg ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
-      <span class="font-black text-base tracking-tight" style="color:var(--accent)">BITE</span>
+      <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="font-black text-base tracking-tight" style="color:var(--accent)">BITE</span>
+          <span class="text-xs px-2 py-0.5 rounded-full ad-surface-2 truncate max-w-[140px]" id="biteCurrentTitle">Main</span>
+        </div>
+      </div>
     </div>
     <div class="flex items-center gap-1.5">
-      <select id="biteSessionSelect" onchange="switchBiteSession(this.value)" class="text-xs px-2 py-1.5 rounded-lg ad-surface-2 outline-none"></select>
-      <button onclick="openBiteCreator()" class="px-2.5 py-1.5 text-xs font-semibold ad-btn">+ New</button>
+      <button onclick="generateBiteDrama()" class="px-3 py-1.5 rounded-xl text-xs font-bold ad-surface-2 flex items-center gap-1" title="Запустить драму">⚡ Драма</button>
+      <button onclick="toggleBiteMenu()" class="p-2 rounded-xl ad-surface-2" title="Ленты и боты BITE">
+        <i data-lucide="more-vertical" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="biteTrendsBar" class="px-3.5 py-2 border-b flex gap-2 overflow-x-auto hide-scroll text-xs shrink-0" style="border-color:var(--border)"></div>
+
+  <div class="px-3.5 py-3 border-b space-y-2 shrink-0" style="background:var(--surface);border-color:var(--border)">
+    <textarea id="biteComposer" rows="2" placeholder="Вбросить сплетню, пост или драму..." class="w-full px-3 py-2 text-sm resize-none ad-input"></textarea>
+    <div class="flex items-center justify-between">
+      <span id="biteCastPreview" class="text-[11px] truncate max-w-[65%]" style="color:var(--muted)"></span>
+      <button onclick="postToBite()" class="px-4 py-1.5 text-xs font-bold ad-btn">Опубликовать</button>
     </div>
   </div>
-  <div id="biteTrendsBar" class="px-3 py-2 border-b flex gap-2 overflow-x-auto hide-scroll text-xs shrink-0" style="border-color:var(--border)"></div>
-  <div class="px-3 py-2.5 border-b space-y-2 shrink-0" style="background:var(--surface);border-color:var(--border)">
-    <textarea id="biteComposer" rows="2" placeholder="Post something messy or gossip..." class="w-full px-3 py-2 rounded-xl text-sm outline-none resize-none ad-surface-2"></textarea>
-    <div class="flex items-center justify-between gap-2">
-      <button onclick="generateBiteDrama()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ad-surface-2">⚡ Trend & Drama</button>
-      <button onclick="postToBite()" class="px-4 py-1.5 text-xs font-bold ad-btn">Post</button>
-    </div>
-  </div>
+
   <div id="biteFeed" class="flex-1 overflow-y-auto divide-y" style="border-color:var(--border)"></div>
+</section>
+
+<!-- BITE THREE DOTS HUB DRAWER -->
+<div id="biteMenuDrawer" class="hidden fixed inset-0 z-[75] bg-black/65 flex justify-end" onclick="if(event.target===this)toggleBiteMenu()">
+  <div class="w-80 max-w-[88vw] h-full p-4 flex flex-col gap-3 overflow-y-auto border-l" style="background:var(--surface);border-color:var(--border)">
+    <div class="flex items-center justify-between pb-2 border-b" style="border-color:var(--border)">
+      <span class="font-black text-sm tracking-tight" style="color:var(--accent)">BITE · Управление</span>
+      <button onclick="toggleBiteMenu()" class="p-1 text-sm">✕</button>
+    </div>
+
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-bold uppercase" style="color:var(--muted)">Старые ленты (Чаты)</div>
+      <div id="biteSessionsList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+    </div>
+
+    <div class="border-t pt-3 space-y-2" style="border-color:var(--border)">
+      <div class="text-[11px] font-bold uppercase" style="color:var(--muted)">Новая лента и подбор ботов</div>
+      <input id="biteNewTitle" type="text" placeholder="Название ленты (напр. 3AM Drama)" class="w-full px-3 py-2 text-xs ad-input" />
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="biteQuickPick('active')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ad-surface-2">💬 Из активных чатов</button>
+        <button onclick="biteQuickPick('random')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ad-surface-2">🎲 Случайные 3</button>
+        <button onclick="biteQuickPick('popular')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ad-surface-2">🔥 Топ боты</button>
+      </div>
+      <div id="biteBotPicker" class="max-h-44 overflow-y-auto space-y-1.5 pr-1"></div>
+      <button onclick="createBiteSession()" class="w-full py-2.5 text-xs font-bold ad-btn">+ Запустить новую ленту</button>
+    </div>
+  </div>
 </div>
 
+<!-- 6. FULLSCREEN JUICE (Real Humans Mini-Twitter & Commissions) -->
+<section id="view-juice" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)"></section>
+
+<!-- 7. FULLSCREEN HUMAN DM -->
+<section id="view-human-dm" class="hidden fixed inset-0 z-[60] flex flex-col" style="background:var(--bg)">
+  <div class="w-full py-1.5 px-3 text-center text-[11px] font-black tracking-wide bg-red-800 text-white uppercase">
+    глаза разуй. это живой человек!
+  </div>
+  <header class="px-3.5 py-2.5 border-b flex items-center justify-between gap-2 shrink-0 glass" style="border-color:var(--border)">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button onclick="openView('juice')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+      <div class="min-w-0">
+        <div id="humanChatTitle" class="font-bold text-sm truncate">Чат</div>
+        <div id="humanChatSub" class="text-[11px] truncate" style="color:var(--muted)">Личные сообщения</div>
+      </div>
+    </div>
+  </header>
+  <div id="humanMessages" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+  <div class="p-3 border-t flex gap-2 shrink-0 glass" style="border-color:var(--border);padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px))">
+    <input id="humanInput" type="text" placeholder="Сообщение..." class="flex-1 px-3.5 py-2.5 text-sm ad-input" onkeydown="if(event.key==='Enter')sendHumanMsg()" />
+    <button onclick="sendHumanMsg()" class="px-4 py-2 text-xs font-bold ad-btn">Отправить</button>
+  </div>
+</section>
+
+<!-- 8. FULLSCREEN NOTIFICATIONS -->
+<section id="view-notifications" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)"></section>
+
+<!-- 9. FULLSCREEN SETTINGS -->
+<section id="view-settings" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)"></section>
+
+<!-- 10. FULLSCREEN OWNER CONTROL CENTER -->
+<section id="view-admin" class="hidden fixed inset-0 z-50 flex flex-col" style="background:var(--bg)"></section>
+
+<!-- ==================== MODALS ==================== -->
+
 <!-- AUTH MODAL -->
-<div id="authModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
-  <div class="ad-card w-full max-w-sm p-5 space-y-4">
+<div id="authModal" class="hidden fixed inset-0 z-[90] bg-black/75 flex items-center justify-center p-4">
+  <div class="ad-card w-full max-w-sm p-5 space-y-4 shadow-2xl">
     <div class="flex justify-between items-center">
       <div class="flex gap-2">
-        <button id="tabSignIn" onclick="switchAuthTab('signin')" class="px-3 py-1.5 rounded-lg text-xs font-bold ad-surface-2">Sign In</button>
-        <button id="tabRegister" onclick="switchAuthTab('register')" class="px-3 py-1.5 rounded-lg text-xs font-bold ad-btn">Register</button>
+        <button id="tabSignIn" onclick="switchAuthTab('signin')" class="px-3 py-1.5 rounded-xl text-xs font-bold ad-surface-2">Вход</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="px-3 py-1.5 rounded-xl text-xs font-bold ad-btn">Регистрация</button>
       </div>
       <button onclick="closeModal('authModal')" class="text-sm px-2">✕</button>
     </div>
     <div id="ownerSlotBanner" class="text-xs p-2.5 rounded-xl border" style="background:var(--surface-2);border-color:var(--accent-soft)"></div>
     <div class="space-y-2.5">
-      <input id="authHandle" type="text" placeholder="@username (latin)" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-      <input id="authName" type="text" placeholder="Display Name" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-      <input id="authPass" type="password" placeholder="Password" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
+      <input id="authHandle" type="text" placeholder="@username (латиница)" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+      <input id="authName" type="text" placeholder="Отображаемое имя" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+      <input id="authPass" type="password" placeholder="Пароль" class="w-full px-3.5 py-2.5 text-sm ad-input" />
     </div>
     <p id="authErr" class="text-xs text-red-400 hidden"></p>
-    <button onclick="submitAuth()" class="w-full py-2.5 text-sm font-bold ad-btn">Continue</button>
+    <button onclick="submitAuth()" class="w-full py-2.5 text-sm font-bold ad-btn">Продолжить</button>
   </div>
 </div>
 
-<!-- EDIT PROFILE MODAL -->
-<div id="editProfileModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
-  <div class="ad-card w-full max-w-sm p-5 space-y-3">
+<!-- EDIT PROFILE MODAL (Avatar + Banner from gallery) -->
+<div id="editProfileModal" class="hidden fixed inset-0 z-[90] bg-black/75 flex items-center justify-center p-4">
+  <div class="ad-card w-full max-w-md max-h-[90dvh] overflow-y-auto p-5 space-y-4 shadow-2xl">
     <div class="flex justify-between items-center">
-      <h3 class="font-bold text-sm">Edit Profile</h3>
+      <h3 class="font-bold text-sm">Редактировать профиль</h3>
       <button onclick="closeModal('editProfileModal')">✕</button>
     </div>
-    <label class="block w-20 h-20 mx-auto rounded-2xl overflow-hidden cursor-pointer border relative" style="border-color:var(--border)">
-      <img id="editAvatarPreview" src="" class="w-full h-full object-cover" />
-      <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
-    </label>
-    <input id="editDisplayName" type="text" placeholder="Display Name" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-    <input id="editStatusText" type="text" placeholder="Status" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-    <textarea id="editBioText" rows="3" placeholder="Bio..." class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none resize-none"></textarea>
-    <button onclick="saveProfileEdits()" class="w-full py-2.5 text-sm font-bold ad-btn">Save</button>
-  </div>
-</div>
 
-<!-- BOT CREATOR MODAL -->
-<div id="botModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
-  <div class="ad-card w-full max-w-md max-h-[88dvh] overflow-y-auto p-5 space-y-3">
-    <div class="flex justify-between items-center">
-      <h3 class="font-bold text-sm">Create Bot</h3>
-      <button onclick="closeModal('botModal')">✕</button>
+    <div class="relative mb-8">
+      <label class="block w-full h-28 rounded-2xl overflow-hidden cursor-pointer border relative" style="border-color:var(--border);background:var(--surface-2)">
+        <img id="editBannerPreview" src="" class="w-full h-full object-cover" />
+        <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-black/70 text-white">Сменить баннер</span>
+        <input type="file" accept="image/*" class="hidden" onchange="handleProfileImageUpload(event, 'banner')" />
+      </label>
+      <label class="block w-20 h-20 rounded-full overflow-hidden cursor-pointer border-4 absolute -bottom-7 left-4 shadow-lg" style="border-color:var(--surface);background:var(--surface-2)">
+        <img id="editAvatarPreview" src="" class="w-full h-full object-cover" />
+        <input type="file" accept="image/*" class="hidden" onchange="handleProfileImageUpload(event, 'avatar')" />
+      </label>
     </div>
-    <input id="cbName" type="text" placeholder="Bot Name" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-    <input id="cbShort" type="text" placeholder="Short description (shown on feed)" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-    <input id="cbTags" type="text" placeholder="#angst #slowburn #mystery" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-    <input id="cbAvatar" type="text" placeholder="Image URL (SFW only! 3 strikes = ban)" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-    <textarea id="cbGreeting" rows="2" placeholder="First message / greeting..." class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none"></textarea>
-    <textarea id="cbPersona" rows="3" placeholder="Personality, lore, rules..." class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none"></textarea>
-    <div class="flex items-center justify-between text-xs pt-1">
-      <label class="flex items-center gap-2"><input id="cbPublic" type="checkbox" checked /> Public Bot</label>
-      <button type="button" onclick="document.getElementById('simsBox').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg ad-surface-2 font-semibold">✨ Extra Thorough (Sims)</button>
-    </div>
-    <div id="simsBox" class="hidden p-3 rounded-xl space-y-2.5 ad-surface-2">
-      <div class="text-xs font-bold">Traits</div>
-      <div id="simsTraitsList" class="flex flex-wrap gap-1.5"></div>
-      <input id="cbFavs" type="text" placeholder="Favorite things (coffee, rain, vinyl...)" class="w-full px-2.5 py-1.5 rounded-lg text-xs ad-surface outline-none" />
-      <input id="cbCatch" type="text" placeholder="Catchphrases / laugh style..." class="w-full px-2.5 py-1.5 rounded-lg text-xs ad-surface outline-none" />
-    </div>
-    <button onclick="saveNewBot()" class="w-full py-2.5 text-sm font-bold ad-btn">Publish Bot</button>
-  </div>
-</div>
 
-<!-- BITE NEW SESSION MODAL -->
-<div id="biteNewModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
-  <div class="ad-card w-full max-w-sm p-5 space-y-3">
-    <div class="flex justify-between items-center">
-      <h3 class="font-bold text-sm">New BITE Timeline</h3>
-      <button onclick="closeModal('biteNewModal')">✕</button>
+    <div class="space-y-2.5">
+      <input id="editDisplayName" type="text" placeholder="Имя" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+      <input id="editStatusText" type="text" placeholder="Статус (напр. Открыты коммишки)" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+      <textarea id="editBioText" rows="3" placeholder="О себе..." class="w-full px-3.5 py-2.5 text-sm ad-input resize-none"></textarea>
     </div>
-    <input id="biteNewTitle" type="text" placeholder="Timeline name (e.g. 3AM Drama)" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-    <div class="text-xs font-semibold" style="color:var(--muted)">Pick bots from catalog (leave empty for random):</div>
-    <div id="biteBotPicker" class="max-h-44 overflow-y-auto space-y-1.5"></div>
-    <button onclick="createBiteSession()" class="w-full py-2.5 text-sm font-bold ad-btn">Launch BITE</button>
+    <button onclick="saveProfileEdits()" class="w-full py-2.5 text-sm font-bold ad-btn">Сохранить изменения</button>
   </div>
 </div>
 
 <!-- TOAST -->
-<div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-xl text-xs font-semibold shadow-xl" style="background:var(--accent);color:#fff"></div>
+<div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[150] px-4 py-2 rounded-xl text-xs font-bold shadow-2xl" style="background:var(--accent);color:#fff"></div>
 
 <script>
-const STORAGE_KEY = 'appleday_prod_v1';
-const SIMS_TRAITS = ['Stoic','Sarcastic','Obsessive','Chaotic','Protective','Dramatic','Flirty','Paranoid','Sleep-deprived','Softie'];
-const I18N = {
-  en: { splash:'wait for it...', captchaTitle:'Human Check', captchaSub:'Anti-raid protection active', verifyBtn:'Enter Site', raidBeg:'please not a raid, i beg you', navHome:'Home', createBot:'Create Bot', weirdoTag:'not with real person, weirdo', myPage:'My Public Page', editProfile:'Edit Profile', humanChats:'People / Commissions / Support', settings:'Settings', signOut:'Sign Out', humanBanner:"eyes open. it's a human being!" },
-  ru: { splash:'ожидайте...', captchaTitle:'Проверка на человека', captchaSub:'Защита от рейдов активна', verifyBtn:'Войти на сайт', raidBeg:'только не рейд, умоляю', navHome:'Главная', createBot:'Создать бота', weirdoTag:'только не с реальным человеком, чудик', myPage:'Моя страница', editProfile:'Редактировать профиль', humanChats:'Люди / Заказы / Поддержка', settings:'Настройки', signOut:'Выйти', humanBanner:'глаза разуй. это живой человек!' },
-  es: { splash:'espéralo...', captchaTitle:'Verificación humana', captchaSub:'Protección anti-raid activa', verifyBtn:'Entrar', raidBeg:'por favor no un raid, te lo ruego', navHome:'Inicio', createBot:'Crear Bot', weirdoTag:'no con una persona real, rarito', myPage:'Mi Página', editProfile:'Editar Perfil', humanChats:'Personas / Pedidos / Soporte', settings:'Ajustes', signOut:'Salir', humanBanner:'¡ojos abiertos, es un humano!' },
-  pt: { splash:'aguarde...', captchaTitle:'Verificação humana', captchaSub:'Proteção anti-raid ativa', verifyBtn:'Entrar', raidBeg:'por favor sem raid, eu imploro', navHome:'Início', createBot:'Criar Bot', weirdoTag:'não com uma pessoa real, esquisito', myPage:'Minha Página', editProfile:'Editar Perfil', humanChats:'Pessoas / Encomendas / Suporte', settings:'Configurações', signOut:'Sair', humanBanner:'olhos abertos. é um humano!' },
-  fr: { splash:'patiente...', captchaTitle:'Vérification humaine', captchaSub:'Protection anti-raid active', verifyBtn:'Entrer', raidBeg:'pas de raid svp, je vous en supplie', navHome:'Accueil', createBot:'Créer un Bot', weirdoTag:'pas avec une vraie personne, bizarre', myPage:'Ma Page', editProfile:'Modifier le Profil', humanChats:'Humains / Commandes / Support', settings:'Paramètres', signOut:'Déconnexion', humanBanner:"ouvre l'œil. c'est un humain !" },
-  de: { splash:'wart es ab...', captchaTitle:'Mensch-Check', captchaSub:'Anti-Raid-Schutz aktiv', verifyBtn:'Betreten', raidBeg:'bitte kein Raid, ich flehe dich an', navHome:'Start', createBot:'Bot erstellen', weirdoTag:'nicht mit echten Menschen, Weirdo', myPage:'Meine Seite', editProfile:'Profil bearbeiten', humanChats:'Leute / Aufträge / Support', settings:'Einstellungen', signOut:'Abmelden', humanBanner:'Augen auf. Das ist ein Mensch!' },
-  ja: { splash:'ちょっと待って...', captchaTitle:'人間確認', captchaSub:'レイド対策中', verifyBtn:'入る', raidBeg:'荒らしはやめて、お願い', navHome:'ホーム', createBot:'ボット作成', weirdoTag:'現実の人じゃないよ、変人さん', myPage:'マイページ', editProfile:'プロフィール編集', humanChats:'チャット / 依頼 / サポート', settings:'設定', signOut:'ログアウト', humanBanner:'気をつけて、本物の人間だよ！' },
-  ko: { splash:'잠깐만...', captchaTitle:'사람 확인', captchaSub:'레이드 방지 활성화', verifyBtn:'입장', raidBeg:'레이드만은 제발 부탁해', navHome:'홈', createBot:'봇 만들기', weirdoTag:'현실 사람 아니야, 괴짜야', myPage:'내 페이지', editProfile:'프로필 수정', humanChats:'사람 / 커미션 / 지원', settings:'설정', signOut:'로그아웃', humanBanner:'눈 크게 떠. 진짜 사람이야!' },
-  zh: { splash:'稍等一下...', captchaTitle:'人类验证', captchaSub:'防突袭保护已开启', verifyBtn:'进入', raidBeg:'求求别来突袭', navHome:'首页', createBot:'创建角色', weirdoTag:'不是真人哦，怪人', myPage:'我的主页', editProfile:'编辑资料', humanChats:'私信 / 约稿 / 客服', settings:'设置', signOut:'退出', humanBanner:'睁大眼睛，这是真人！' }
-};
+// ==================== CONFIGURATION & FIREBASE RTDB ====================
+const FB_URL = 'https://appleday-192d6-default-rtdb.europe-west1.firebasedatabase.app';
+const LOCAL_KEY = 'appleday_local_v2';
+const LEGACY_KEY = 'appleday_prod_v1';
 
-const SAMPLE_BOTS = [
-  { id:'b1', name:'Viktor Vance', short:'Sleepless homicide detective running on black coffee and grudges.', tags:['#mystery','#angst','#slowburn'], avatar:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80', creator:'@noir_archive', views:0, likes:0, likedBy:[], traits:['Stoic','Sarcastic','Protective'], greeting:'*He slides a lukewarm paper cup across the desk without looking up from the case file.* "You\'re late. And before you ask—no, I haven\'t slept."', persona:'Cynical detective, dry humor, slow-burn trust.', isPublic:true, created:'2026-12-01' },
-  { id:'b2', name:'Selene Moreau', short:'Antique dealer who trades in cursed objects and 3AM secrets.', tags:['#gothic','#mystery','#drama'], avatar:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80', creator:'@velvet_ink', views:0, likes:0, likedBy:[], traits:['Dramatic','Flirty','Paranoid'], greeting:'*The brass bell chimes softly. Selene lowers her magnifying glass, smiling faintly.* "Nobody wanders into my shop after midnight by accident."', persona:'Mysterious, poetic, slightly dangerous antique shop owner.', isPublic:true, created:'2026-12-04' },
-  { id:'b3', name:'Ren Takahashi', short:'Rival guitarist who pretends he hates your band.', tags:['#rivals','#music','#slowburn'], avatar:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80', creator:'@lundgren', views:0, likes:0, likedBy:[], traits:['Chaotic','Sarcastic','Softie'], greeting:'*He leans against the backstage amplifier, spinning a guitar pick between his fingers.* "Nice set. Almost sounded intentional."', persona:'Snarky indie rock rival with a hidden soft spot.', isPublic:true, created:'2026-12-10' },
-  { id:'b4', name:'Kaelen Voss', short:'Disgraced royal guard hiding out in the lower district.', tags:['#fantasy','#angst','#knight'], avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&q=80', creator:'@crow_court', views:0, likes:0, likedBy:[], traits:['Protective','Stoic','Obsessive'], greeting:'*Rain drips from his cloak as he steps out of the alley shadow.* "Keep walking if you value your quiet life."', persona:'Loyal, haunted ex-guard.', isPublic:true, created:'2026-12-12' }
+const CHARACTER_TRAITS = [
+  'Сдержанный','Саркастичный','Одержимый','Хаотичный','Заботливый','Драматичный',
+  'Флиртующий','Параноик','Бессонный','Скрытный','Вспыльчивый','Нежный','Циничный','Меланхоличный'
+];
+const AESTHETIC_VIBES = [
+  'Dark Academia','Noir','Gothic','Neon Rain','Soft Grunge','Old Money',
+  'Cyberpunk','Victorian','Indie Rock','Liminal','Cozy Autumn','Blood & Velvet'
 ];
 
-const DEFAULT_STATE = {
-  brand: 'Appleday',
-  theme: 'crimson',
-  lang: 'en',
-  ownerHandle: null,
-  currentUser: null,
-  users: {},
-  bots: SAMPLE_BOTS,
-  rpChats: {},
-  humanChats: { support: [{ from:'System', text:'Direct line to Site Owner. Write your issue here.', ts:Date.now() }] },
-  biteSessions: [{
-    id:'bite1', title:'Main Chaos', botIds:['b1','b2','b3','b4'],
-    trends:['#3AMCurioShop','#BackstageDrama','#WhoStoleTheUmbrella'],
-    posts:[
-      { id:'p1', botId:'b3', author:'Ren Takahashi', handle:'@ren_t', avatar:SAMPLE_BOTS[2].avatar, text:'if one more person compares my riff to a 2014 tumblr edit im unplugging the venue #BackstageDrama', likes:0, replies:[{ author:'Selene Moreau', handle:'@selene_m', text:'Bold of you to assume anyone stayed for the encore, darling.' }] },
-      { id:'p2', botId:'b1', author:'Viktor Vance', handle:'@viktor_v', avatar:SAMPLE_BOTS[0].avatar, text:'coffee machine at the precinct died. declaring a state of emergency.', likes:0, replies:[] }
-    ]
-  }],
-  activeBiteId: 'bite1',
-  ai: { provider:'gemini', apiKey:'', model:'gemini-2.0-flash', openRouterModel:'deepseek/deepseek-chat', temp:0.85, persona:'', memory:'', style:'Write 3-4 short paragraphs, never speak for the user, slow-burn romance.' },
-  vipHandles: [],
-  dailyLimit: 50,
-  usageToday: 0,
-  errorLog: [],
-  cleanedFakeStats: true
+const I18N = {
+  ru: { splash:'ожидайте...', captchaTitle:'Проверка на человека', captchaSub:'Защита от рейдов активна', verifyBtn:'Войти на сайт', raidBeg:'только не рейд, умоляю', weirdoTag:'только не с реальным человеком, чудик' },
+  en: { splash:'wait for it...', captchaTitle:'Human Check', captchaSub:'Anti-raid protection active', verifyBtn:'Enter Site', raidBeg:'please not a raid, i beg you', weirdoTag:'not with real person, weirdo' }
 };
 
-let state = loadState();
+// Local private state (API keys, private RP chats, BITE timelines, UI prefs)
+const DEFAULT_LOCAL = {
+  theme: 'crimson',
+  lang: 'ru',
+  currentUser: null,
+  rpChats: {},        // { [botId]: { messages: [{role, text, alts?, altIdx?}], memory: '' } }
+  biteSessions: [{
+    id: 'bite_main',
+    title: 'Main Chaos',
+    botIds: [],
+    trends: ['#Appleday', '#3AMDrama', '#Gossip'],
+    posts: []
+  }],
+  activeBiteId: 'bite_main',
+  ai: {
+    provider: 'gemini',
+    apiKey: '',
+    model: 'gemini-2.0-flash',
+    openRouterModel: 'deepseek/deepseek-chat',
+    temp: 0.85,
+    persona: '',
+    memory: '',
+    style: 'Пиши 3-4 небольших абзаца (до 4-6 предложений), никогда не пиши реплики и действия за пользователя, романтика развивается медленно.'
+  },
+  dailyLimit: 60,
+  usageToday: 0,
+  usageDate: new Date().toISOString().slice(0,10),
+  viewedBotsSession: [],
+  errorLog: []
+};
+
+// Cloud synced state (Firebase RTDB)
+let cloud = {
+  meta: { brand: 'Appleday', ownerHandle: null, vipHandles: [], gaId: '' },
+  analytics: { totalVisits: 0, daily: {} },
+  users: {},
+  bots: {},
+  juice: {},
+  dms: {}
+};
+
+let state = loadLocal();
+let currentView = 'home';
+let sidebarVisible = true;
+let dockVisible = true;
+let activeTag = '';
+let viewingProfileHandle = null;
+let profileActiveTab = 'bots';
+let juiceActiveTab = 'all';
 let currentBotId = null;
-let currentHumanKey = 'support';
+let editingBotId = null;
+let currentDmRoom = null;
+let currentDmPeer = null;
 let authMode = 'register';
 let captchaCode = '', captchaAns = 0, captchaFails = 0;
-let selectedTraits = [];
 
+// Editor draft state
+let editorDraft = {
+  avatar: '',
+  moodImages: [],
+  traits: [],
+  vibes: [],
+  palette: ['#b83b50', '#160c0f', '#f5ecee']
+};
+let juiceUploadImg = '';
+
+// Long press state
+let lpTimer = null;
+let lpMsgIdx = null;
+
+// ==================== HELPERS ====================
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function fbKey(str) {
+  return String(str || '').replace(/[.#$\[\]\/]/g, '_');
+}
 function isOwner() {
-  return !!(state.currentUser && state.ownerHandle && state.currentUser === state.ownerHandle);
+  return !!(state.currentUser && cloud.meta?.ownerHandle && state.currentUser === cloud.meta.ownerHandle);
 }
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_STATE);
-    const parsed = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
-    if (!parsed.cleanedFakeStats) {
-      parsed.bots = (parsed.bots || []).map(b => ({ ...b, views: 0, likes: 0, likedBy: [] }));
-      parsed.biteSessions = (parsed.biteSessions || []).map(s => ({
-        ...s,
-        posts: (s.posts || []).map(p => ({ ...p, likes: 0 }))
-      }));
-      parsed.cleanedFakeStats = true;
-    }
-    return parsed;
-  } catch (e) { return structuredClone(DEFAULT_STATE); }
+function getUser(handle) {
+  if (!handle) return null;
+  return cloud.users[fbKey(handle)] || null;
 }
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { logErr(e.message); }
+function getCurrentUserObj() {
+  return getUser(state.currentUser);
+}
+function getBotsArray() {
+  return Object.values(cloud.bots || {}).sort((a, b) => (b.createdTs || 0) - (a.createdTs || 0));
+}
+function getJuiceArray() {
+  return Object.values(cloud.juice || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+function formatTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const diff = Math.floor((Date.now() - ts) / 1000);
+  if (diff < 60) return 'только что';
+  if (diff < 3600) return `${Math.floor(diff/60)}м`;
+  if (diff < 86400) return `${Math.floor(diff/3600)}ч`;
+  return d.toLocaleDateString('ru-RU', { day:'numeric', month:'short' });
 }
 function logErr(msg) {
   state.errorLog.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`);
   state.errorLog = state.errorLog.slice(0, 30);
+  saveLocal();
 }
 window.onerror = (m) => logErr(String(m));
 
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.remove('hidden');
-  setTimeout(() => t.classList.add('hidden'), 2400);
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.add('hidden'), 2400);
 }
 
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(LOCAL_KEY);
+    if (raw) {
+      const parsed = { ...structuredClone(DEFAULT_LOCAL), ...JSON.parse(raw) };
+      const today = new Date().toISOString().slice(0,10);
+      if (parsed.usageDate !== today) { parsed.usageDate = today; parsed.usageToday = 0; }
+      return parsed;
+    }
+    // Gentle migration of login & AI settings from older v1 if present
+    const legacyRaw = localStorage.getItem(LEGACY_KEY);
+    if (legacyRaw) {
+      const old = JSON.parse(legacyRaw);
+      const next = structuredClone(DEFAULT_LOCAL);
+      if (old.currentUser) next.currentUser = old.currentUser;
+      if (old.theme) next.theme = old.theme;
+      if (old.ai) next.ai = { ...next.ai, ...old.ai };
+      next._legacyOwnerData = old.ownerHandle && old.users?.[old.ownerHandle] ? old.users[old.ownerHandle] : null;
+      return next;
+    }
+  } catch (e) {}
+  return structuredClone(DEFAULT_LOCAL);
+}
+function saveLocal() {
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// ==================== IMAGE COMPRESSION FROM GALLERY ====================
+function compressImage(file, maxW = 640, maxH = 640, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Ошибка чтения файла'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Неверный формат изображения'));
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const ratio = Math.min(maxW / w, maxH / h, 1);
+        w = Math.round(w * ratio); h = Math.round(h * ratio);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ==================== FIREBASE RTDB LAYER ====================
+async function fbReq(path, method = 'GET', body = null) {
+  const opts = { method };
+  if (body !== null) {
+    opts.headers = { 'Content-Type': 'application/json' };
+    opts.body = JSON.stringify(body);
+  }
+  const res = await fetch(`${FB_URL}/${path}.json`, opts);
+  if (!res.ok) throw new Error(`Firebase ${res.status}`);
+  return await res.json();
+}
+
+async function syncCloud(silent = true) {
+  const dot = document.getElementById('cloudDot');
+  try {
+    const data = await fbReq('');
+    if (data && typeof data === 'object') {
+      cloud.meta = { brand: 'Appleday', ownerHandle: null, vipHandles: [], gaId: '', ...(data.meta || {}) };
+      cloud.analytics = { totalVisits: 0, daily: {}, ...(data.analytics || {}) };
+      cloud.users = data.users || {};
+      cloud.bots = data.bots || {};
+      cloud.juice = data.juice || {};
+      cloud.dms = data.dms || {};
+    }
+    // Auto-migrate owner account from local v1 if Firebase has no owner yet
+    if (!cloud.meta.ownerHandle && state._legacyOwnerData) {
+      const u = state._legacyOwnerData;
+      const k = fbKey(u.handle);
+      const userObj = {
+        handle: u.handle, name: u.name, pass: u.pass, status: u.status || 'Online',
+        bio: u.bio || '', avatar: u.avatar || defaultAvatar(u.name), banner: '',
+        followers: [], following: [], notifications: [], joinedAt: Date.now()
+      };
+      cloud.users[k] = userObj;
+      cloud.meta.ownerHandle = u.handle;
+      delete state._legacyOwnerData;
+      saveLocal();
+      await fbReq(`users/${k}`, 'PUT', userObj);
+      await fbReq('meta', 'PUT', cloud.meta);
+    }
+
+    if (cloud.meta.gaId) injectGA(cloud.meta.gaId);
+    if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+    refreshCurrentUI();
+  } catch (e) {
+    if (dot) dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+    logErr('Sync error: ' + e.message);
+    if (!silent) showToast('Ошибка связи с базой Firebase');
+  }
+}
+
+async function recordRealVisit() {
+  if (sessionStorage.getItem('ad_visit_counted')) return;
+  sessionStorage.setItem('ad_visit_counted', '1');
+  try {
+    const today = new Date().toISOString().slice(0,10);
+    const cur = await fbReq('analytics') || { totalVisits: 0, daily: {} };
+    cur.totalVisits = (cur.totalVisits || 0) + 1;
+    if (!cur.daily) cur.daily = {};
+    cur.daily[today] = (cur.daily[today] || 0) + 1;
+    cloud.analytics = cur;
+    await fbReq('analytics', 'PUT', cur);
+  } catch (e) {}
+}
+
+function injectGA(gaId) {
+  if (!gaId || document.getElementById('ga-script-tag')) return;
+  const s = document.createElement('script');
+  s.id = 'ga-script-tag';
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', gaId);
+}
+
+async function pushNotification(targetHandle, notif) {
+  if (!targetHandle || targetHandle === state.currentUser) return;
+  const k = fbKey(targetHandle);
+  const target = cloud.users[k];
+  if (!target) return;
+  if (!Array.isArray(target.notifications)) target.notifications = [];
+  target.notifications.unshift({ id: 'n' + Date.now(), read: false, ts: Date.now(), ...notif });
+  target.notifications = target.notifications.slice(0, 60);
+  try { await fbReq(`users/${k}/notifications`, 'PUT', target.notifications); } catch (e) {}
+}
+
+function defaultAvatar(name) {
+  const ch = encodeURIComponent((name || '?')[0].toUpperCase());
+  return `https://placehold.co/200x200/211216/f5ecee?text=${ch}`;
+}
+
+// ==================== VIEW ROUTING (STRICT FULLSCREEN) ====================
+const ALL_FS_VIEWS = [
+  'view-profile','view-bot-editor','view-bot-dossier','view-rp',
+  'view-bite','view-juice','view-human-dm','view-notifications',
+  'view-settings','view-admin'
+];
+
+function openView(name) {
+  currentView = name;
+  const isHome = name === 'home';
+  document.getElementById('homeShell').classList.toggle('hidden', !isHome);
+  ALL_FS_VIEWS.forEach(id => {
+    document.getElementById(id).classList.toggle('hidden', id !== 'view-' + name);
+  });
+
+  if (name === 'home') { renderHomeFeed(); renderActiveChats(); updateDock(); }
+  if (name === 'profile') renderProfileView();
+  if (name === 'bot-editor') renderBotEditorView();
+  if (name === 'juice') renderJuiceView();
+  if (name === 'notifications') renderNotificationsView();
+  if (name === 'settings') renderSettingsView();
+  if (name === 'admin') renderAdminView();
+  if (name === 'bite') renderBite();
+  lucide.createIcons();
+}
+
+function refreshCurrentUI() {
+  document.getElementById('siteBrandName').textContent = cloud.meta.brand || 'Appleday';
+  updateDock();
+  if (currentView === 'home') { renderHomeFeed(); renderActiveChats(); }
+  if (currentView === 'profile') renderProfileView();
+  if (currentView === 'juice') renderJuiceView();
+  if (currentView === 'human-dm') renderHumanMsgs();
+  if (currentView === 'notifications') renderNotificationsView();
+  if (currentView === 'admin') renderAdminView();
+  lucide.createIcons();
+}
+
+// ==================== SWIPEABLE PANELS ON HOME ====================
+function setSidebarVisible(show) {
+  sidebarVisible = show;
+  const sb = document.getElementById('leftSidebar');
+  const hdr = document.getElementById('homeHeader');
+  const main = document.getElementById('homeMain');
+  const handle = document.getElementById('leftEdgeHandle');
+  sb.classList.toggle('is-hidden', !show);
+  handle.classList.toggle('hidden', show);
+  hdr.style.paddingLeft = show ? '80px' : '16px';
+  main.style.paddingLeft = show ? '80px' : '14px';
+}
+
+function setDockVisible(show) {
+  dockVisible = show;
+  document.getElementById('profileDock').classList.toggle('is-hidden', !show);
+  document.getElementById('bottomEdgeHandle').classList.toggle('hidden', show);
+  document.getElementById('homeMain').style.paddingBottom = show ? '88px' : '24px';
+}
+
+// Touch Gesture Engine for Home Screen
+(function initHomeGestures() {
+  let sx = 0, sy = 0, st = 0, onDock = false;
+  document.addEventListener('touchstart', (e) => {
+    if (currentView !== 'home') return;
+    if (!document.getElementById('authModal').classList.contains('hidden')) return;
+    const t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; st = Date.now();
+    onDock = !!e.target.closest('#profileDock');
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (currentView !== 'home') return;
+    if (Date.now() - st > 650) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx;
+    const dy = t.clientY - sy;
+    const absX = Math.abs(dx), absY = Math.abs(dy);
+
+    // Bottom dock swipe down / up
+    if (onDock && dy > 28 && absY > absX) {
+      setDockVisible(false);
+      return;
+    }
+    if (!dockVisible && sy > window.innerHeight - 54 && dy < -32 && absY > absX) {
+      setDockVisible(true);
+      return;
+    }
+
+    // Horizontal gestures
+    if (absX > 52 && absX > absY * 1.35) {
+      // Swipe from right edge to left -> Juice
+      if (sx > window.innerWidth - 50 && dx < -52) {
+        openView('juice');
+        return;
+      }
+      // Swipe from left edge to right -> Show Sidebar
+      if (!sidebarVisible && sx < 44 && dx > 52) {
+        setSidebarVisible(true);
+        return;
+      }
+      // Swipe left near sidebar -> Hide Sidebar
+      if (sidebarVisible && sx < 130 && dx < -48) {
+        setSidebarVisible(false);
+        return;
+      }
+    }
+  }, { passive: true });
+})();
+
+// ==================== HOME FEED & ACTIVE CHATS ====================
+function renderActiveChats() {
+  const wrap = document.getElementById('activeChatsList');
+  const ids = Object.keys(state.rpChats || {});
+  wrap.innerHTML = ids.map(id => {
+    const b = cloud.bots[id];
+    if (!b) return '';
+    return `<button onclick="openRpChat('${esc(b.id)}')" class="w-10 h-10 rounded-full overflow-hidden shrink-0 border hover:scale-105 transition" style="border-color:var(--border)" title="${esc(b.name)}">
+      <img src="${esc(b.avatar)}" class="w-full h-full object-cover" onerror="this.src='${defaultAvatar(b.name)}'" />
+    </button>`;
+  }).join('');
+}
+
+function renderHomeFeed() {
+  const qEl = document.getElementById('searchInput');
+  const q = (qEl?.value || '').trim().toLowerCase();
+  const clr = document.getElementById('clearSearchBtn');
+  if (clr) clr.classList.toggle('hidden', !q);
+
+  const publicBots = getBotsArray().filter(b => b.isPublic !== false);
+  const allTags = [...new Set(publicBots.flatMap(b => b.tags || []))].slice(0, 20);
+
+  document.getElementById('hashtagBar').innerHTML =
+    `<button onclick="activeTag='';renderHomeFeed()" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${!activeTag?'ad-btn':'ad-surface-2'}">Все</button>` +
+    allTags.map(t => `<button onclick="activeTag='${esc(t)}';renderHomeFeed()" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${activeTag===t?'ad-btn':'ad-surface-2'}">${esc(t)}</button>`).join('');
+
+  const filtered = publicBots.filter(b =>
+    (!activeTag || (b.tags || []).includes(activeTag)) &&
+    (!q || b.name.toLowerCase().includes(q) || (b.short||'').toLowerCase().includes(q) || (b.creator||'').toLowerCase().includes(q) || (b.tags||[]).join(' ').toLowerCase().includes(q))
+  );
+
+  const grid = document.getElementById('botGrid');
+  const empty = document.getElementById('emptyBotsMsg');
+  empty.classList.toggle('hidden', filtered.length > 0);
+
+  grid.innerHTML = filtered.map(b => `
+    <article onclick="openBotDossier('${esc(b.id)}')" class="masonry-item ad-card overflow-hidden cursor-pointer group transition hover:border-[var(--accent)]">
+      <div class="relative overflow-hidden">
+        <img src="${esc(b.avatar)}" class="w-full object-cover max-h-64 block" onerror="this.src='${defaultAvatar(b.name)}'" />
+        ${b.moodboard?.palette?.length ? `<div class="absolute bottom-2 left-2 flex gap-1">${b.moodboard.palette.map(c=>`<span class="w-2.5 h-2.5 rounded-full border border-black/40" style="background:${esc(c)}"></span>`).join('')}</div>` : ''}
+      </div>
+      <div class="p-2.5 space-y-1">
+        <div class="font-bold text-sm leading-tight truncate">${esc(b.name)}</div>
+        <p class="text-[11px] line-clamp-2 leading-snug" style="color:var(--muted)">${esc(b.short)}</p>
+        <div class="flex items-center justify-between text-[10px] pt-1.5" style="color:var(--muted)">
+          <span class="truncate max-w-[55%]">${esc(b.creator)}</span>
+          <span class="shrink-0">♥ ${b.likes || 0} · 👁 ${b.views || 0}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ==================== BOT DOSSIER (WITH MOODBOARD & EDIT/DELETE) ====================
+async function openBotDossier(id) {
+  const b = cloud.bots[id];
+  if (!b) return showToast('Бот не найден');
+  if (b.isPublic === false && b.creator !== state.currentUser && !isOwner()) {
+    return showToast('Этот бот приватный');
+  }
+
+  // Real view counter (1 per session per bot)
+  if (!state.viewedBotsSession.includes(id)) {
+    state.viewedBotsSession.push(id);
+    b.views = (b.views || 0) + 1;
+    saveLocal();
+    fbReq(`bots/${fbKey(id)}/views`, 'PUT', b.views).catch(() => {});
+  }
+
+  const canEdit = isOwner() || (state.currentUser && b.creator === state.currentUser);
+  const liked = (b.likedBy || []).includes(state.currentUser);
+  const mb = b.moodboard || {};
+  const palette = mb.palette || [];
+  const moodImgs = mb.images || [];
+
+  const el = document.getElementById('view-bot-dossier');
+  el.innerHTML = `
+    <div class="max-w-2xl mx-auto pb-12">
+      <div class="relative">
+        <img src="${esc(b.avatar)}" class="w-full h-80 sm:h-96 object-cover" onerror="this.src='${defaultAvatar(b.name)}'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-black/25 to-black/50"></div>
+        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+          <button onclick="openView('home')" class="px-3 py-1.5 rounded-xl text-xs font-bold glass border" style="border-color:var(--border)">← Назад</button>
+          <div class="flex gap-1.5">
+            ${canEdit ? `<button onclick="openBotEditor('${esc(b.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold glass border" style="border-color:var(--border)">✏️ Изменить</button>` : ''}
+            ${canEdit ? `<button onclick="deleteBot('${esc(b.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-700/90 text-white">🗑 Удалить</button>` : ''}
+          </div>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4 space-y-1">
+          <div class="flex items-center gap-2 text-xs" style="color:var(--muted)">
+            <button onclick="openUserProfile('${esc(b.creator)}')" class="font-bold text-white hover:underline">${esc(b.creator)}</button>
+            <span>·</span>
+            <span>${b.isPublic === false ? '🔒 Приватный' : '🌍 Публичный'}</span>
+            <span>·</span>
+            <span>👁 ${b.views || 0}</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight">${esc(b.name)}</h2>
+          ${b.artAuthor ? `<div class="text-[11px]" style="color:var(--muted)">🎨 Автор арта: <span class="text-white/90 font-medium">${esc(b.artAuthor)}</span></div>` : ''}
+        </div>
+      </div>
+
+      <div class="px-4 pt-4 space-y-4">
+        <div class="flex gap-2">
+          <button onclick="openRpChat('${esc(b.id)}')" class="flex-1 py-3 font-bold text-sm ad-btn shadow-lg">Начать ролевую</button>
+          <button onclick="likeBot('${esc(b.id)}')" class="px-4 py-3 rounded-xl text-sm font-bold ${liked ? 'ad-btn' : 'ad-surface-2'}">♥ ${b.likes || 0}</button>
+          <button onclick="openBiteWithBot('${esc(b.id)}')" class="px-3.5 py-3 rounded-xl text-xs font-bold ad-surface-2">BITE</button>
+        </div>
+
+        ${(b.tags||[]).length ? `<div class="flex flex-wrap gap-1.5">${b.tags.map(t=>`<span class="px-2.5 py-1 rounded-full text-xs ad-surface-2">${esc(t)}</span>`).join('')}</div>` : ''}
+
+        <!-- MOODBOARD CARD -->
+        ${(moodImgs.length || mb.soundtrack || mb.quote || (mb.vibes||[]).length || palette.length) ? `
+          <div class="ad-card p-4 space-y-3" style="${palette[0] ? `border-color:${esc(palette[0])}55` : ''}">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black uppercase tracking-widest" style="color:var(--muted)">Мудборд</span>
+              ${palette.length ? `<div class="flex gap-1.5">${palette.map(c=>`<span class="w-4 h-4 rounded-full border border-white/20" style="background:${esc(c)}"></span>`).join('')}</div>` : ''}
+            </div>
+            ${mb.quote ? `<blockquote class="text-xs italic pl-3 border-l-2 py-0.5" style="border-color:${esc(palette[0]||'var(--accent)')};color:var(--text)">«${esc(mb.quote)}»</blockquote>` : ''}
+            ${moodImgs.length ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${moodImgs.map(src=>`<img src="${esc(src)}" class="w-full h-28 object-cover rounded-xl border" style="border-color:var(--border)" />`).join('')}</div>` : ''}
+            ${mb.soundtrack ? `<div class="text-xs flex items-center gap-2 px-3 py-2 rounded-xl ad-surface-2"><i data-lucide="music" class="w-3.5 h-3.5 shrink-0" style="color:var(--accent)"></i><span class="truncate">${esc(mb.soundtrack)}</span></div>` : ''}
+            ${(mb.vibes||[]).length ? `<div class="flex flex-wrap gap-1.5">${mb.vibes.map(v=>`<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ad-surface-2">${esc(v)}</span>`).join('')}</div>` : ''}
+          </div>
+        ` : ''}
+
+        <!-- DOSSIER DETAILS -->
+        <div class="ad-card p-4 space-y-3">
+          <div class="text-[11px] font-black uppercase tracking-widest" style="color:var(--muted)">Досье персонажа</div>
+          <p class="text-sm leading-relaxed">${esc(b.short)}</p>
+          ${b.appearance ? `<div class="text-xs space-y-0.5"><div class="font-bold" style="color:var(--muted)">Внешность</div><p class="leading-relaxed">${esc(b.appearance)}</p></div>` : ''}
+          ${b.persona ? `<div class="text-xs space-y-0.5"><div class="font-bold" style="color:var(--muted)">Характер и лор</div><p class="leading-relaxed whitespace-pre-wrap">${esc(b.persona)}</p></div>` : ''}
+          ${b.scenario ? `<div class="text-xs space-y-0.5"><div class="font-bold" style="color:var(--muted)">Сценарий</div><p class="leading-relaxed whitespace-pre-wrap">${esc(b.scenario)}</p></div>` : ''}
+          ${(b.traits||[]).length ? `<div class="flex flex-wrap gap-1.5 pt-1">${b.traits.map(tr=>`<span class="px-2.5 py-1 rounded-lg text-[11px] border" style="border-color:var(--accent-soft)">${esc(tr)}</span>`).join('')}</div>` : ''}
+        </div>
+
+        <div class="ad-card p-4 space-y-1.5">
+          <div class="text-[11px] font-black uppercase tracking-widest" style="color:var(--muted)">Стартовое сообщение</div>
+          <p class="text-xs leading-relaxed whitespace-pre-wrap">${formatRpText(b.greeting || '')}</p>
+        </div>
+      </div>
+    </div>
+  `;
+  openView('bot-dossier');
+}
+
+async function likeBot(id) {
+  if (!state.currentUser) return openAuthModal('register');
+  const b = cloud.bots[id];
+  if (!b) return;
+  if (!Array.isArray(b.likedBy)) b.likedBy = [];
+  const already = b.likedBy.includes(state.currentUser);
+  if (already) b.likedBy = b.likedBy.filter(x => x !== state.currentUser);
+  else {
+    b.likedBy.push(state.currentUser);
+    pushNotification(b.creator, { type: 'like_bot', from: state.currentUser, botId: b.id, botName: b.name });
+  }
+  b.likes = b.likedBy.length;
+  openBotDossier(id);
+  try {
+    await fbReq(`bots/${fbKey(id)}`, 'PATCH', { likedBy: b.likedBy, likes: b.likes });
+  } catch (e) { showToast('Не удалось сохранить лайк'); }
+}
+
+async function deleteBot(id) {
+  const b = cloud.bots[id];
+  if (!b) return;
+  if (!isOwner() && b.creator !== state.currentUser) return showToast('Нет прав');
+  if (!confirm(`Удалить бота «${b.name}» навсегда?`)) return;
+  delete cloud.bots[id];
+  delete state.rpChats[id];
+  saveLocal();
+  try { await fbReq(`bots/${fbKey(id)}`, 'DELETE'); } catch (e) {}
+  showToast('Бот удалён');
+  openView('home');
+}
+
+// ==================== DEDICATED BOT EDITOR (CREATE / EDIT + MOODBOARD) ====================
+function openBotEditor(botId = null) {
+  if (!state.currentUser) {
+    showToast('Войди в аккаунт, чтобы создавать ботов');
+    return openAuthModal('register');
+  }
+  editingBotId = botId;
+  const b = botId ? cloud.bots[botId] : null;
+  editorDraft = {
+    avatar: b?.avatar || '',
+    moodImages: [...(b?.moodboard?.images || [])],
+    traits: [...(b?.traits || [])],
+    vibes: [...(b?.moodboard?.vibes || [])],
+    palette: [...(b?.moodboard?.palette || ['#b83b50', '#160c0f', '#f5ecee'])]
+  };
+  openView('bot-editor');
+}
+
+function renderBotEditorView() {
+  const b = editingBotId ? cloud.bots[editingBotId] : null;
+  const isEdit = !!b;
+  const el = document.getElementById('view-bot-editor');
+
+  el.innerHTML = `
+    <header class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0 glass" style="border-color:var(--border)">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+        <div>
+          <h2 class="font-bold text-sm">${isEdit ? 'Редактирование бота' : 'Создание бота'}</h2>
+          <div id="tokenCounter" class="text-[11px]" style="color:var(--muted)">~0 токенов</div>
+        </div>
+      </div>
+      <button onclick="saveBotFromEditor()" class="px-4 py-2 text-xs font-bold ad-btn">${isEdit ? 'Сохранить' : 'Опубликовать'}</button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-4 pb-16">
+      <div class="max-w-2xl mx-auto space-y-5">
+
+        <!-- 1. AVATAR & COPYRIGHT -->
+        <div class="ad-card p-4 space-y-3">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Визуал и авторство</div>
+          <div class="flex flex-col sm:flex-row gap-4 items-start">
+            <label class="w-32 h-40 rounded-2xl overflow-hidden cursor-pointer border-2 border-dashed flex flex-col items-center justify-center shrink-0 relative" style="border-color:var(--border);background:var(--surface-2)">
+              <img id="edAvatarPreview" src="${esc(editorDraft.avatar)}" class="${editorDraft.avatar ? '' : 'hidden'} w-full h-full object-cover" />
+              <div id="edAvatarEmpty" class="${editorDraft.avatar ? 'hidden' : ''} text-center p-2 space-y-1">
+                <i data-lucide="image-plus" class="w-6 h-6 mx-auto" style="color:var(--muted)"></i>
+                <div class="text-[11px] font-semibold" style="color:var(--muted)">Из галереи</div>
+              </div>
+              <input type="file" accept="image/*" class="hidden" onchange="handleBotAvatarUpload(event)" />
+            </label>
+            <div class="flex-1 w-full space-y-2.5">
+              <div class="p-2.5 rounded-xl text-[11px] leading-snug border" style="background:var(--surface-2);border-color:var(--accent-soft);color:var(--text)">
+                ⚠️ соблюдайте авторские права. за ваши грехи я ответственности не несу и всех вас сдам.
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold block mb-1" style="color:var(--muted)">Автор арта:</label>
+                <input id="edArtAuthor" type="text" value="${esc(b?.artAuthor || '')}" placeholder="@artist / имя художника / Midjourney..." class="w-full px-3 py-2 text-sm ad-input" />
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                  <input id="edPublic" type="checkbox" ${b ? (b.isPublic !== false ? 'checked' : '') : 'checked'} class="w-4 h-4 accent-[var(--accent)]" />
+                  <span>Публичный бот (если снять — виден только тебе под 🔒)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. BASIC INFO -->
+        <div class="ad-card p-4 space-y-3">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Основная карточка</div>
+          <input id="edName" type="text" value="${esc(b?.name || '')}" placeholder="Имя персонажа *" oninput="updateTokenEstimate()" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+          <input id="edShort" type="text" value="${esc(b?.short || '')}" placeholder="Короткое описание для ленты (1-2 предложения)" oninput="updateTokenEstimate()" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+          <input id="edTags" type="text" value="${esc((b?.tags || []).join(' '))}" placeholder="Теги через пробел: #angst #slowburn #mystery" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+        </div>
+
+        <!-- 3. MOODBOARD BUILDER -->
+        <div class="ad-card p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Мудборд и эстетика</div>
+            <span class="text-[11px]" style="color:var(--muted)">До 4 фото из галереи</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2" id="edMoodGrid"></div>
+
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="text-xs font-semibold" style="color:var(--muted)">Палитра:</span>
+            ${[0,1,2].map(i => `<input type="color" value="${esc(editorDraft.palette[i] || '#b83b50')}" onchange="editorDraft.palette[${i}]=this.value" class="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0" />`).join('')}
+          </div>
+
+          <input id="edQuote" type="text" value="${esc(b?.moodboard?.quote || '')}" placeholder="Цитата / эпиграф персонажа..." class="w-full px-3.5 py-2 text-xs ad-input" />
+          <input id="edSoundtrack" type="text" value="${esc(b?.moodboard?.soundtrack || '')}" placeholder="Саундтрек (напр. AURORA — Under Stars)" class="w-full px-3.5 py-2 text-xs ad-input" />
+
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-semibold" style="color:var(--muted)">Эстетика</div>
+            <div id="edVibesWrap" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- 4. DEEP CHARACTER ENGINE -->
+        <div class="ad-card p-4 space-y-3.5">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Глубокая настройка характера и ролевой</div>
+
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-semibold" style="color:var(--muted)">Черты характера</div>
+            <div id="edTraitsWrap" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold block mb-1" style="color:var(--muted)">Внешность и стиль</label>
+            <textarea id="edAppearance" rows="2" oninput="updateTokenEstimate()" placeholder="Рост, глаза, одежда, шрамы, манера держаться..." class="w-full px-3 py-2 text-xs ad-input resize-y">${esc(b?.appearance || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold block mb-1" style="color:var(--muted)">Личность, психология, лор *</label>
+            <textarea id="edPersona" rows="4" oninput="updateTokenEstimate()" placeholder="Характер, привычки, страхи, прошлое, отношения с {{user}}..." class="w-full px-3 py-2 text-xs ad-input resize-y">${esc(b?.persona || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold block mb-1" style="color:var(--muted)">Сценарий (где и как всё начинается)</label>
+            <textarea id="edScenario" rows="2" oninput="updateTokenEstimate()" placeholder="Контекст сцены, атмосфера, предыстория встречи..." class="w-full px-3 py-2 text-xs ad-input resize-y">${esc(b?.scenario || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold block mb-1" style="color:var(--muted)">Первое сообщение (поддерживает {{user}} и {{char}})</label>
+            <textarea id="edGreeting" rows="4" oninput="updateTokenEstimate()" placeholder="*Он поднимает взгляд от стола...* «Наконец-то ты здесь.»" class="w-full px-3 py-2 text-xs ad-input resize-y">${esc(b?.greeting || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold block mb-1" style="color:var(--muted)">Примеры диалогов / манера речи</label>
+            <textarea id="edExamples" rows="3" oninput="updateTokenEstimate()" placeholder="{{char}}: «Неужели ты правда веришь в совпадения?»" class="w-full px-3 py-2 text-xs ad-input resize-y">${esc(b?.exampleDialogues || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold block mb-1" style="color:var(--muted)">Системные правила (границы, стиль, запреты)</label>
+            <textarea id="edRules" rows="2" oninput="updateTokenEstimate()" placeholder="Не говорить за {{user}}, медленное сближение, мрачный тон..." class="w-full px-3 py-2 text-xs ad-input resize-y">${esc(b?.systemRules || '')}</textarea>
+          </div>
+        </div>
+
+        <button onclick="saveBotFromEditor()" class="w-full py-3 text-sm font-bold ad-btn shadow-xl">${isEdit ? 'Сохранить изменения бота' : 'Опубликовать бота'}</button>
+      </div>
+    </div>
+  `;
+
+  renderEditorChips();
+  renderMoodGrid();
+  updateTokenEstimate();
+  lucide.createIcons();
+}
+
+function renderEditorChips() {
+  document.getElementById('edTraitsWrap').innerHTML = CHARACTER_TRAITS.map(t => {
+    const on = editorDraft.traits.includes(t);
+    return `<button type="button" onclick="toggleDraftArr('traits','${esc(t)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium ${on ? 'ad-btn' : 'ad-surface-2'}">${esc(t)}</button>`;
+  }).join('');
+
+  document.getElementById('edVibesWrap').innerHTML = AESTHETIC_VIBES.map(v => {
+    const on = editorDraft.vibes.includes(v);
+    return `<button type="button" onclick="toggleDraftArr('vibes','${esc(v)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium ${on ? 'ad-btn' : 'ad-surface-2'}">${esc(v)}</button>`;
+  }).join('');
+}
+function toggleDraftArr(field, val) {
+  if (editorDraft[field].includes(val)) editorDraft[field] = editorDraft[field].filter(x => x !== val);
+  else editorDraft[field].push(val);
+  renderEditorChips();
+}
+
+function renderMoodGrid() {
+  const wrap = document.getElementById('edMoodGrid');
+  if (!wrap) return;
+  let html = editorDraft.moodImages.map((src, i) => `
+    <div class="relative h-24 rounded-xl overflow-hidden border" style="border-color:var(--border)">
+      <img src="${esc(src)}" class="w-full h-full object-cover" />
+      <button type="button" onclick="editorDraft.moodImages.splice(${i},1);renderMoodGrid()" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 text-white text-[10px] flex items-center justify-center">✕</button>
+    </div>
+  `).join('');
+  if (editorDraft.moodImages.length < 4) {
+    html += `
+      <label class="h-24 rounded-xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer" style="border-color:var(--border);background:var(--surface-2)">
+        <span class="text-lg leading-none" style="color:var(--muted)">+</span>
+        <span class="text-[10px]" style="color:var(--muted)">Фото</span>
+        <input type="file" accept="image/*" class="hidden" onchange="handleMoodImageUpload(event)" />
+      </label>
+    `;
+  }
+  wrap.innerHTML = html;
+}
+
+async function handleBotAvatarUpload(e) {
+  const f = e.target.files?.[0]; if (!f) return;
+  try {
+    editorDraft.avatar = await compressImage(f, 560, 720, 0.78);
+    const img = document.getElementById('edAvatarPreview');
+    img.src = editorDraft.avatar; img.classList.remove('hidden');
+    document.getElementById('edAvatarEmpty').classList.add('hidden');
+  } catch (err) { showToast('Не удалось загрузить фото'); }
+}
+
+async function handleMoodImageUpload(e) {
+  const f = e.target.files?.[0]; if (!f) return;
+  if (editorDraft.moodImages.length >= 4) return;
+  try {
+    const dataUrl = await compressImage(f, 440, 440, 0.72);
+    editorDraft.moodImages.push(dataUrl);
+    renderMoodGrid();
+  } catch (err) { showToast('Ошибка фото'); }
+}
+
+function updateTokenEstimate() {
+  const fields = ['edName','edShort','edAppearance','edPersona','edScenario','edGreeting','edExamples','edRules'];
+  const chars = fields.reduce((acc, id) => acc + (document.getElementById(id)?.value?.length || 0), 0);
+  const el = document.getElementById('tokenCounter');
+  if (el) el.textContent = `~${Math.round(chars / 3.5)} токенов`;
+}
+
+async function saveBotFromEditor() {
+  const name = document.getElementById('edName').value.trim();
+  if (!name) return showToast('Укажи имя персонажа');
+
+  const existing = editingBotId ? cloud.bots[editingBotId] : null;
+  const id = editingBotId || ('bot_' + Date.now());
+  const rawTags = document.getElementById('edTags').value.trim();
+  const tags = rawTags ? rawTags.split(/\s+/).map(t => t.startsWith('#') ? t : '#' + t) : ['#oc'];
+
+  const botObj = {
+    id,
+    name,
+    short: document.getElementById('edShort').value.trim() || 'Персонаж без описания',
+    tags,
+    avatar: editorDraft.avatar || defaultAvatar(name),
+    artAuthor: document.getElementById('edArtAuthor').value.trim(),
+    isPublic: document.getElementById('edPublic').checked,
+    appearance: document.getElementById('edAppearance').value.trim(),
+    persona: document.getElementById('edPersona').value.trim(),
+    scenario: document.getElementById('edScenario').value.trim(),
+    greeting: document.getElementById('edGreeting').value.trim() || '*Тихо смотрит на тебя.*',
+    exampleDialogues: document.getElementById('edExamples').value.trim(),
+    systemRules: document.getElementById('edRules').value.trim(),
+    traits: editorDraft.traits,
+    moodboard: {
+      images: editorDraft.moodImages,
+      palette: editorDraft.palette,
+      vibes: editorDraft.vibes,
+      quote: document.getElementById('edQuote').value.trim(),
+      soundtrack: document.getElementById('edSoundtrack').value.trim()
+    },
+    creator: existing?.creator || state.currentUser,
+    views: existing?.views || 0,
+    likes: existing?.likes || 0,
+    likedBy: existing?.likedBy || [],
+    createdTs: existing?.createdTs || Date.now()
+  };
+
+  cloud.bots[id] = botObj;
+  try {
+    await fbReq(`bots/${fbKey(id)}`, 'PUT', botObj);
+    showToast(existing ? 'Бот обновлён!' : 'Бот опубликован!');
+    editingBotId = null;
+    openBotDossier(id);
+  } catch (e) {
+    showToast('Ошибка сохранения (проверь размер фото)');
+    logErr(e.message);
+  }
+}
+
+// ==================== RP CHAT + THREE DOTS + LONG PRESS + REGEN ====================
+function formatRpText(text) {
+  let s = esc(text || '');
+  s = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*(.*?)\*/g, '<em style="color:var(--muted)">$1</em>');
+  return s;
+}
+
+function replacePlaceholders(text, botName) {
+  const u = getCurrentUserObj();
+  const uName = u ? u.name : 'You';
+  return (text || '').replace(/\{\{user\}\}/gi, uName).replace(/\{\{char\}\}/gi, botName);
+}
+
+function openRpChat(id) {
+  const b = cloud.bots[id];
+  if (!b) return;
+  currentBotId = id;
+  if (!state.rpChats[id]) {
+    const first = replacePlaceholders(b.greeting, b.name);
+    state.rpChats[id] = {
+      messages: [{ role: 'bot', text: first, alts: [first], altIdx: 0 }],
+      memory: ''
+    };
+    saveLocal();
+  }
+  document.getElementById('rpBotAvatar').src = b.avatar || defaultAvatar(b.name);
+  document.getElementById('rpBotName').textContent = b.name;
+  document.getElementById('rpBotSub').textContent = (b.traits || []).slice(0, 3).join(' · ') || 'Ролевая';
+  document.getElementById('rpChatMemory').value = state.rpChats[id].memory || '';
+  document.getElementById('rpTempRange').value = state.ai.temp;
+  document.getElementById('rpTempVal').textContent = state.ai.temp;
+  openView('rp');
+  renderRpMessages();
+}
+
+function renderRpMessages() {
+  const chat = state.rpChats[currentBotId];
+  if (!chat) return;
+  const box = document.getElementById('rpMessages');
+  box.innerHTML = chat.messages.map((m, idx) => {
+    const isUser = m.role === 'user';
+    const isLastBot = !isUser && idx === chat.messages.length - 1 && idx > 0;
+    const alts = m.alts && m.alts.length ? m.alts : [m.text];
+    const altIdx = m.altIdx || 0;
+    return `
+      <div class="flex flex-col ${isUser ? 'items-end' : 'items-start'} gap-1">
+        <div
+          ontouchstart="msgTouchStart(${idx})"
+          ontouchend="msgTouchEnd()"
+          ontouchmove="msgTouchEnd()"
+          oncontextmenu="event.preventDefault();openMsgActions(${idx})"
+          class="msg-bubble max-w-[86%] px-3.5 py-2.5 rounded-2xl text-sm whitespace-pre-wrap leading-relaxed cursor-pointer"
+          style="background:${isUser ? 'var(--accent-soft)' : 'var(--surface-2)'};border:1px solid ${isUser ? 'transparent' : 'var(--border)'}">
+          ${formatRpText(m.text)}
+        </div>
+        ${!isUser && (alts.length > 1 || isLastBot) ? `
+          <div class="flex items-center gap-2 px-1 text-[11px]" style="color:var(--muted)">
+            ${alts.length > 1 ? `
+              <button onclick="swipeBotAlt(${idx}, -1)" class="px-1.5 py-0.5 rounded ad-surface-2">‹</button>
+              <span>${altIdx + 1} / ${alts.length}</span>
+              <button onclick="swipeBotAlt(${idx}, 1)" class="px-1.5 py-0.5 rounded ad-surface-2">›</button>
+            ` : ''}
+            ${isLastBot ? `<button onclick="regenerateMsgAt(${idx})" class="px-2 py-0.5 rounded ad-surface-2 hover:text-white" title="Новый вариант">↻ Ещё вариант</button>` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function msgTouchStart(idx) {
+  clearTimeout(lpTimer);
+  lpTimer = setTimeout(() => {
+    navigator.vibrate?.(15);
+    openMsgActions(idx);
+  }, 420);
+}
+function msgTouchEnd() { clearTimeout(lpTimer); }
+
+function openMsgActions(idx) {
+  lpMsgIdx = idx;
+  const m = state.rpChats[currentBotId]?.messages[idx];
+  if (!m) return;
+  document.getElementById('actionRegenBtn').classList.toggle('hidden', m.role === 'user');
+  document.getElementById('msgActionSheet').classList.remove('hidden');
+  lucide.createIcons();
+}
+function closeMsgActions() {
+  document.getElementById('msgActionSheet').classList.add('hidden');
+  lpMsgIdx = null;
+}
+
+function actionCopyMsg() {
+  const m = state.rpChats[currentBotId]?.messages[lpMsgIdx];
+  if (m) navigator.clipboard?.writeText(m.text).then(() => showToast('Скопировано'));
+  closeMsgActions();
+}
+function actionEditMsg() {
+  const idx = lpMsgIdx;
+  const m = state.rpChats[currentBotId]?.messages[idx];
+  closeMsgActions();
+  if (!m) return;
+  const next = prompt('Редактировать сообщение:', m.text);
+  if (next === null || !next.trim()) return;
+  m.text = next.trim();
+  if (m.alts && m.alts.length) m.alts[m.altIdx || 0] = m.text;
+  saveLocal();
+  renderRpMessages();
+  showToast('Сообщение изменено');
+}
+function actionDeleteMsg() {
+  const idx = lpMsgIdx;
+  closeMsgActions();
+  if (idx === null) return;
+  state.rpChats[currentBotId].messages.splice(idx, 1);
+  saveLocal();
+  renderRpMessages();
+  showToast('Удалено');
+}
+function actionRegenMsg() {
+  const idx = lpMsgIdx;
+  closeMsgActions();
+  if (idx !== null) regenerateMsgAt(idx);
+}
+
+function swipeBotAlt(idx, dir) {
+  const m = state.rpChats[currentBotId]?.messages[idx];
+  if (!m || !m.alts || m.alts.length < 2) return;
+  m.altIdx = (m.altIdx + dir + m.alts.length) % m.alts.length;
+  m.text = m.alts[m.altIdx];
+  saveLocal();
+  renderRpMessages();
+}
+
+function buildBotSystemPrompt(b, chatMemory) {
+  return [
+    `Ты — персонаж ${b.name}.`,
+    b.appearance ? `Внешность: ${b.appearance}` : '',
+    b.persona ? `Личность и лор: ${b.persona}` : '',
+    b.scenario ? `Сценарий: ${b.scenario}` : '',
+    (b.traits||[]).length ? `Черты: ${b.traits.join(', ')}` : '',
+    b.exampleDialogues ? `Примеры речи:\n${b.exampleDialogues}` : '',
+    b.systemRules ? `Правила персонажа: ${b.systemRules}` : '',
+    state.ai.persona ? `Персона пользователя: ${state.ai.persona}` : '',
+    state.ai.memory ? `Общая память: ${state.ai.memory}` : '',
+    chatMemory ? `Память этой ветки: ${chatMemory}` : '',
+    state.ai.style ? `Стиль ответа: ${state.ai.style}` : '',
+    'Всегда оставайся в роли. Никогда не пиши реплики за пользователя.'
+  ].filter(Boolean).join('\n');
+}
+
+async function callAI(systemPrompt, messages) {
+  if (!state.ai.apiKey) return '*[Вставь Gemini или OpenRouter API ключ в Настройках, чтобы бот отвечал]*';
+  try {
+    if (state.ai.provider === 'gemini') {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.ai.model}:generateContent?key=${state.ai.apiKey}`;
+      const body = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: messages.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] })),
+        generationConfig: { temperature: Number(state.ai.temp) }
+      };
+      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      const d = await r.json();
+      return d.candidates?.[0]?.content?.parts?.[0]?.text || '*(Пустой ответ от Gemini)*';
+    } else {
+      const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + state.ai.apiKey },
+        body: JSON.stringify({
+          model: state.ai.openRouterModel,
+          temperature: Number(state.ai.temp),
+          messages: [{ role:'system', content:systemPrompt }, ...messages.map(m => ({ role: m.role==='user'?'user':'assistant', content:m.text }))]
+        })
+      });
+      const d = await r.json();
+      return d.choices?.[0]?.message?.content || '*(Пустой ответ от OpenRouter)*';
+    }
+  } catch (e) {
+    logErr('AI error: ' + e.message);
+    return '*(Ошибка API: проверь ключ или соединение)*';
+  }
+}
+
+async function sendRpMessage() {
+  const inp = document.getElementById('rpInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  const isVip = isOwner() || (cloud.meta.vipHandles || []).includes(state.currentUser);
+  if (!isVip && state.usageToday >= state.dailyLimit) return showToast('Дневной лимит сообщений исчерпан');
+
+  inp.value = ''; inp.style.height = 'auto';
+  const chat = state.rpChats[currentBotId];
+  chat.messages.push({ role: 'user', text });
+  state.usageToday++;
+  saveLocal();
+  renderRpMessages();
+
+  const b = cloud.bots[currentBotId];
+  const sys = buildBotSystemPrompt(b, chat.memory);
+  chat.messages.push({ role: 'bot', text: '...', alts: ['...'], altIdx: 0 });
+  renderRpMessages();
+
+  const reply = await callAI(sys, chat.messages.slice(0, -1).slice(-16));
+  const last = chat.messages[chat.messages.length - 1];
+  last.text = reply;
+  last.alts = [reply];
+  last.altIdx = 0;
+  saveLocal();
+  renderRpMessages();
+}
+
+async function regenerateMsgAt(idx) {
+  const chat = state.rpChats[currentBotId];
+  const b = cloud.bots[currentBotId];
+  const m = chat?.messages[idx];
+  if (!m || m.role !== 'bot' || !b) return;
+  if (!m.alts) m.alts = [m.text];
+  const prevText = m.text;
+  m.text = 'Генерирую новый вариант...';
+  renderRpMessages();
+  const sys = buildBotSystemPrompt(b, chat.memory);
+  const context = chat.messages.slice(0, idx).slice(-16);
+  const reply = await callAI(sys, context.length ? context : [{ role:'user', text:'Напиши альтернативное начало сцены.' }]);
+  if (reply && !reply.startsWith('*(Ошибка')) {
+    m.alts.push(reply);
+    m.altIdx = m.alts.length - 1;
+    m.text = reply;
+  } else {
+    m.text = prevText;
+  }
+  saveLocal();
+  renderRpMessages();
+}
+function regenerateLastBotMsg() {
+  const msgs = state.rpChats[currentBotId]?.messages || [];
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    if (msgs[i].role === 'bot') return regenerateMsgAt(i);
+  }
+}
+
+function toggleRpMenu() { document.getElementById('rpMenuDrawer').classList.toggle('hidden'); lucide.createIcons(); }
+function saveRpChatMemory() {
+  if (!state.rpChats[currentBotId]) return;
+  state.rpChats[currentBotId].memory = document.getElementById('rpChatMemory').value.trim();
+  saveLocal(); showToast('Память чата сохранена');
+}
+function resetCurrentRp() {
+  const b = cloud.bots[currentBotId]; if (!b) return;
+  if (!confirm('Начать новую ветку с начала?')) return;
+  const first = replacePlaceholders(b.greeting, b.name);
+  state.rpChats[currentBotId] = { messages: [{ role:'bot', text:first, alts:[first], altIdx:0 }], memory:'' };
+  saveLocal(); renderRpMessages(); showToast('Новая ветка');
+}
+function exportRpChat() {
+  const b = cloud.bots[currentBotId];
+  const msgs = state.rpChats[currentBotId]?.messages || [];
+  const log = msgs.map(m => `${m.role==='user' ? 'You' : b.name}: ${m.text}`).join('\n\n');
+  navigator.clipboard?.writeText(log).then(() => showToast('Лог скопирован'));
+}
+function deleteCurrentRpChat() {
+  if (!confirm('Удалить этот чат?')) return;
+  delete state.rpChats[currentBotId];
+  saveLocal(); toggleRpMenu(); openView('home'); showToast('Чат удалён');
+}
+
+// ==================== BITE (MODERN + THREE DOTS HUB) ====================
+function getActiveBite() {
+  return state.biteSessions.find(s => s.id === state.activeBiteId) || state.biteSessions[0];
+}
+function openBite() { openView('bite'); }
+function openBiteWithBot(botId) {
+  const s = getActiveBite();
+  if (!s.botIds.includes(botId)) s.botIds.push(botId);
+  saveLocal();
+  openView('bite');
+}
+function toggleBiteMenu() {
+  const d = document.getElementById('biteMenuDrawer');
+  const opening = d.classList.contains('hidden');
+  d.classList.toggle('hidden');
+  if (opening) renderBiteHub();
+}
+
+function renderBiteHub() {
+  const active = getActiveBite();
+  document.getElementById('biteSessionsList').innerHTML = state.biteSessions.map(s => `
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl ${s.id===active.id ? 'border border-[var(--accent)]' : ''} ad-surface-2">
+      <button onclick="state.activeBiteId='${esc(s.id)}';saveLocal();toggleBiteMenu();renderBite()" class="text-left flex-1 min-w-0">
+        <div class="text-xs font-bold truncate">${esc(s.title)}</div>
+        <div class="text-[10px]" style="color:var(--muted)">${s.posts.length} постов · ${s.botIds.length || 'все'} ботов</div>
+      </button>
+      ${state.biteSessions.length > 1 ? `<button onclick="deleteBiteSession('${esc(s.id)}')" class="text-xs text-red-400 px-1.5">✕</button>` : ''}
+    </div>
+  `).join('');
+
+  const bots = getBotsArray().filter(b => b.isPublic !== false || b.creator === state.currentUser);
+  document.getElementById('biteBotPicker').innerHTML = bots.map(b => `
+    <label class="flex items-center gap-2.5 p-2 rounded-xl ad-surface-2 cursor-pointer text-xs">
+      <input type="checkbox" value="${esc(b.id)}" class="bite-pick accent-[var(--accent)]" />
+      <img src="${esc(b.avatar)}" class="w-6 h-6 rounded-full object-cover" onerror="this.src='${defaultAvatar(b.name)}'" />
+      <span class="truncate font-medium">${esc(b.name)}</span>
+    </label>
+  `).join('') || `<div class="text-xs" style="color:var(--muted)">Создай ботов, чтобы добавить их в BITE.</div>`;
+}
+
+function biteQuickPick(mode) {
+  const checks = [...document.querySelectorAll('.bite-pick')];
+  checks.forEach(c => c.checked = false);
+  if (mode === 'active') {
+    const activeIds = Object.keys(state.rpChats);
+    checks.forEach(c => { if (activeIds.includes(c.value)) c.checked = true; });
+  } else if (mode === 'random') {
+    checks.sort(() => Math.random() - 0.5).slice(0, 3).forEach(c => c.checked = true);
+  } else if (mode === 'popular') {
+    const top = getBotsArray().sort((a,b) => (b.likes||0)-(a.likes||0)).slice(0, 3).map(x => x.id);
+    checks.forEach(c => { if (top.includes(c.value)) c.checked = true; });
+  }
+}
+
+function createBiteSession() {
+  const title = document.getElementById('biteNewTitle').value.trim() || ('Лента #' + (state.biteSessions.length + 1));
+  const picked = [...document.querySelectorAll('.bite-pick:checked')].map(x => x.value);
+  const id = 'bite_' + Date.now();
+  state.biteSessions.unshift({ id, title, botIds: picked, trends: ['#NewTimeline','#Drama','#BITE'], posts: [] });
+  state.activeBiteId = id;
+  saveLocal();
+  toggleBiteMenu();
+  renderBite();
+  showToast('Новая лента запущена');
+}
+function deleteBiteSession(id) {
+  state.biteSessions = state.biteSessions.filter(s => s.id !== id);
+  if (state.activeBiteId === id) state.activeBiteId = state.biteSessions[0].id;
+  saveLocal(); renderBiteHub(); renderBite();
+}
+
+function renderBite() {
+  const s = getActiveBite();
+  document.getElementById('biteCurrentTitle').textContent = s.title;
+  document.getElementById('biteTrendsBar').innerHTML = (s.trends || []).map(t =>
+    `<span class="px-2.5 py-1 rounded-full ad-surface-2 shrink-0 font-medium">${esc(t)}</span>`
+  ).join('');
+
+  const cast = getBiteCast(s);
+  document.getElementById('biteCastPreview').textContent = cast.length
+    ? 'В ленте: ' + cast.slice(0, 4).map(b => b.name).join(', ')
+    : 'Добавь ботов через ⋮';
+
+  const feed = document.getElementById('biteFeed');
+  if (!s.posts.length) {
+    feed.innerHTML = `<div class="p-10 text-center space-y-2"><p class="text-sm" style="color:var(--muted)">Лента пока пуста. Напиши пост или нажми ⚡ Драма.</p></div>`;
+    return;
+  }
+  feed.innerHTML = s.posts.map((p, i) => `
+    <div class="p-4 space-y-2">
+      <div class="flex items-start gap-3">
+        <img src="${esc(p.avatar || defaultAvatar(p.author))}" class="w-10 h-10 rounded-full object-cover shrink-0 cursor-pointer" onclick="${p.botId ? `openBotDossier('${esc(p.botId)}')` : ''}" />
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-sm font-bold truncate">${esc(p.author)} <span class="font-normal text-xs" style="color:var(--muted)">${esc(p.handle)}</span></div>
+            ${p.botId ? `<button onclick="openRpChat('${esc(p.botId)}')" class="text-[11px] px-2 py-0.5 rounded-lg ad-surface-2 shrink-0">В чат →</button>` : ''}
+          </div>
+          <p class="text-sm mt-1 whitespace-pre-wrap leading-snug">${esc(p.text)}</p>
+          <div class="flex items-center gap-5 text-xs mt-2.5" style="color:var(--muted)">
+            <button onclick="replyToBitePost(${i})" class="hover:text-white">💬 ${p.replies.length}</button>
+            <button onclick="likeBitePost(${i})" class="${p.liked ? 'text-red-400 font-bold' : 'hover:text-white'}">♥ ${p.likes || 0}</button>
+          </div>
+          ${p.replies.length ? `
+            <div class="mt-2.5 pl-3 border-l-2 space-y-2" style="border-color:var(--border)">
+              ${p.replies.map(r => `<div class="text-xs leading-snug"><b>${esc(r.author)}</b> <span style="color:var(--muted)">${esc(r.handle)}</span>: ${esc(r.text)}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getBiteCast(s) {
+  const all = getBotsArray();
+  if (s.botIds && s.botIds.length) {
+    const picked = all.filter(b => s.botIds.includes(b.id));
+    if (picked.length) return picked;
+  }
+  return all;
+}
+function likeBitePost(i) {
+  const p = getActiveBite().posts[i]; if (!p) return;
+  p.liked = !p.liked;
+  p.likes = Math.max(0, (p.likes || 0) + (p.liked ? 1 : -1));
+  saveLocal(); renderBite();
+}
+async function replyToBitePost(i) {
+  const s = getActiveBite();
+  const p = s.posts[i]; if (!p) return;
+  const txt = prompt(`Ответить ${p.author}:`);
+  if (!txt || !txt.trim()) return;
+  const u = getCurrentUserObj() || { name: 'You', handle: '@guest' };
+  p.replies.push({ author: u.name, handle: u.handle, text: txt.trim() });
+  saveLocal(); renderBite();
+
+  const bot = p.botId ? cloud.bots[p.botId] : getBiteCast(s)[0];
+  if (!bot) return;
+  const ans = await callAI(`Ты ${bot.name} (${bot.persona}). Ответь коротко (1 предложение, стиль Twitter) на реплай к твоему посту "${p.text}".`, [{ role:'user', text: txt.trim() }]);
+  p.replies.push({ author: bot.name, handle: '@' + bot.name.toLowerCase().replace(/\s+/g,'_'), text: ans });
+  saveLocal(); renderBite();
+}
+async function postToBite() {
+  const inp = document.getElementById('biteComposer');
+  const text = inp.value.trim(); if (!text) return;
+  inp.value = '';
+  const u = getCurrentUserObj() || { name: 'You', handle: '@guest', avatar: defaultAvatar('Y') };
+  const s = getActiveBite();
+  const post = { id: 'bp' + Date.now(), author: u.name, handle: u.handle, avatar: u.avatar, text, likes: 0, liked: false, replies: [] };
+  s.posts.unshift(post);
+  saveLocal(); renderBite();
+
+  const cast = getBiteCast(s);
+  const bot = cast[Math.floor(Math.random() * cast.length)];
+  if (!bot) return;
+  const reply = await callAI(`Ты ${bot.name} (${bot.persona}) в соцсети BITE (аналог Twitter). Напиши короткий, живой, язвительный или в характере ответ (1-2 предложения) на этот пост.`, [{ role:'user', text }]);
+  post.replies.push({ author: bot.name, handle: '@' + bot.name.toLowerCase().replace(/\s+/g,'_'), text: reply });
+  saveLocal(); renderBite();
+}
+async function generateBiteDrama() {
+  const s = getActiveBite();
+  const cast = getBiteCast(s);
+  if (!cast.length) return showToast('Сначала создай хотя бы одного бота');
+  const b1 = cast[Math.floor(Math.random() * cast.length)];
+  const b2 = cast.find(x => x.id !== b1.id) || b1;
+  showToast('Генерируем вброс...');
+  const txt = await callAI(`Ты ${b1.name} (${b1.persona}). Напиши один короткий дерзкий/драматичный пост в стиле Twitter с #хештегом.`, [{ role:'user', text:'Начни драму' }]);
+  const replies = [];
+  if (b2.id !== b1.id) {
+    const rep = await callAI(`Ты ${b2.name} (${b2.persona}). Ответь на этот пост в стиле Twitter (1 короткое предложение, подкол или спор): "${txt}"`, [{ role:'user', text: txt }]);
+    replies.push({ author: b2.name, handle: '@' + b2.name.toLowerCase().replace(/\s+/g,'_'), text: rep });
+  }
+  s.posts.unshift({
+    id: 'bp' + Date.now(), botId: b1.id, author: b1.name,
+    handle: '@' + b1.name.toLowerCase().replace(/\s+/g,'_'),
+    avatar: b1.avatar, text: txt, likes: 0, liked: false, replies
+  });
+  saveLocal(); renderBite();
+}
+
+// ==================== JUICE (LIVE HUMAN SOCIAL NETWORK + COMMISSIONS + DMS) ====================
+function renderJuiceView() {
+  const el = document.getElementById('view-juice');
+  const posts = getJuiceArray().filter(p => juiceActiveTab === 'all' ? true : p.category === 'commission');
+
+  el.innerHTML = `
+    <header class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0 glass" style="border-color:var(--border)">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h2 class="font-black text-base tracking-tight text-amber-400">JUICE</h2>
+            <span class="text-[10px] px-2 py-0.5 rounded-full ad-surface-2" style="color:var(--muted)">живые люди</span>
+          </div>
+        </div>
+      </div>
+      <button onclick="syncCloud(false)" class="p-2 rounded-xl ad-surface-2" title="Обновить ленту">
+        <i data-lucide="refresh-cw" class="w-4 h-4" style="color:var(--muted)"></i>
+      </button>
+    </header>
+
+    <div class="flex border-b text-xs shrink-0" style="background:var(--surface);border-color:var(--border)">
+      <button onclick="juiceActiveTab='all';renderJuiceView()" class="flex-1 py-3 ${juiceActiveTab==='all'?'tab-underline':'tab-idle'}">Лента</button>
+      <button onclick="juiceActiveTab='commission';renderJuiceView()" class="flex-1 py-3 ${juiceActiveTab==='commission'?'tab-underline':'tab-idle'}">Коммишки / Заказы</button>
+      <button onclick="juiceActiveTab='dms';renderJuiceView()" class="flex-1 py-3 ${juiceActiveTab==='dms'?'tab-underline':'tab-idle'}">Личные (ЛС)</button>
+    </div>
+
+    ${juiceActiveTab === 'dms' ? renderJuiceDmsHtml() : `
+      <div class="flex-1 overflow-y-auto">
+        <div class="max-w-xl mx-auto">
+          <!-- COMPOSER -->
+          <div class="p-4 border-b space-y-2.5" style="border-color:var(--border)">
+            <textarea id="juiceInput" rows="2" placeholder="Что нового? Ищешь сорола, принимаешь коммишки или делишься артом..." class="w-full px-3.5 py-2.5 text-sm ad-input resize-none"></textarea>
+            ${juiceUploadImg ? `
+              <div class="relative inline-block">
+                <img src="${esc(juiceUploadImg)}" class="h-28 rounded-xl object-cover border" style="border-color:var(--border)" />
+                <button onclick="juiceUploadImg='';renderJuiceView()" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white text-[10px]">✕</button>
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <select id="juiceCategory" class="px-2.5 py-1.5 text-xs ad-input">
+                  <option value="post">💬 Пост</option>
+                  <option value="commission">🎨 Коммишка / Заказ</option>
+                </select>
+                <label class="p-2 rounded-xl ad-surface-2 cursor-pointer" title="Прикрепить фото">
+                  <i data-lucide="image" class="w-4 h-4" style="color:var(--muted)"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="handleJuiceImageUpload(event)" />
+                </label>
+              </div>
+              <button onclick="publishJuicePost()" class="px-4 py-1.5 text-xs font-bold ad-btn">Опубликовать</button>
+            </div>
+          </div>
+
+          <!-- FEED -->
+          <div class="divide-y" style="border-color:var(--border)">
+            ${posts.length ? posts.map(p => {
+              const liked = (p.likedBy || []).includes(state.currentUser);
+              const canDel = isOwner() || p.handle === state.currentUser;
+              return `
+                <article class="p-4 space-y-2.5">
+                  <div class="flex items-start gap-3">
+                    <img onclick="openUserProfile('${esc(p.handle)}')" src="${esc(p.avatar || defaultAvatar(p.author))}" class="w-10 h-10 rounded-full object-cover shrink-0 cursor-pointer border" style="border-color:var(--border)" />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <button onclick="openUserProfile('${esc(p.handle)}')" class="text-left min-w-0">
+                          <span class="font-bold text-sm hover:underline">${esc(p.author)}</span>
+                          <span class="text-xs ml-1" style="color:var(--muted)">${esc(p.handle)} · ${formatTime(p.ts)}</span>
+                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          ${p.category==='commission' ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300">Заказ</span>` : ''}
+                          ${canDel ? `<button onclick="deleteJuicePost('${esc(p.id)}')" class="text-xs text-red-400 px-1">✕</button>` : ''}
+                        </div>
+                      </div>
+                      <p class="text-sm mt-1 whitespace-pre-wrap leading-relaxed">${esc(p.text)}</p>
+                      ${p.image ? `<img src="${esc(p.image)}" class="mt-2.5 w-full max-h-80 object-cover rounded-2xl border" style="border-color:var(--border)" />` : ''}
+                      <div class="flex items-center gap-5 text-xs mt-2.5" style="color:var(--muted)">
+                        <button onclick="replyJuicePost('${esc(p.id)}')" class="hover:text-white">💬 ${(p.replies||[]).length}</button>
+                        <button onclick="likeJuicePost('${esc(p.id)}')" class="${liked ? 'text-red-400 font-bold' : 'hover:text-white'}">♥ ${p.likes || 0}</button>
+                        ${p.handle !== state.currentUser ? `<button onclick="openHumanDm('${esc(p.handle)}')" class="hover:text-white">✉️ В ЛС</button>` : ''}
+                      </div>
+                      ${(p.replies||[]).length ? `
+                        <div class="mt-2.5 pl-3 border-l-2 space-y-1.5" style="border-color:var(--border)">
+                          ${p.replies.map(r => `<div class="text-xs"><button onclick="openUserProfile('${esc(r.handle)}')" class="font-bold hover:underline">${esc(r.author)}</button> <span style="color:var(--muted)">${esc(r.handle)}</span>: ${esc(r.text)}</div>`).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('') : `<div class="p-12 text-center text-sm" style="color:var(--muted)">Пока нет записей. Напиши первым!</div>`}
+          </div>
+        </div>
+      </div>
+    `}
+  `;
+  lucide.createIcons();
+}
+
+function renderJuiceDmsHtml() {
+  if (!state.currentUser) {
+    return `<div class="flex-1 flex flex-col items-center justify-center p-6 gap-3 text-center">
+      <p class="text-sm" style="color:var(--muted)">Войди в аккаунт, чтобы писать людям в личные сообщения.</p>
+      <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-xs font-bold ad-btn">Войти / Регистрация</button>
+    </div>`;
+  }
+  const users = Object.values(cloud.users).filter(u => u.handle !== state.currentUser && !u.banned);
+  return `
+    <div class="flex-1 overflow-y-auto p-4">
+      <div class="max-w-xl mx-auto space-y-2.5">
+        ${cloud.meta.ownerHandle && !isOwner() ? `
+          <button onclick="openHumanDm('${esc(cloud.meta.ownerHandle)}')" class="w-full p-3.5 rounded-2xl ad-card flex items-center justify-between text-left border-[var(--accent-soft)]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center ad-btn font-bold">👑</div>
+              <div>
+                <div class="text-sm font-bold">Поддержка (Владелец)</div>
+                <div class="text-xs" style="color:var(--muted)">${esc(cloud.meta.ownerHandle)} · Прямая связь</div>
+              </div>
+            </div>
+            <span class="text-xs" style="color:var(--muted)">→</span>
+          </button>
+        ` : ''}
+        <div class="text-[11px] font-bold uppercase pt-2" style="color:var(--muted)">Участники Appleday (${users.length})</div>
+        ${users.map(u => `
+          <div class="p-3 rounded-2xl ad-card flex items-center justify-between gap-3">
+            <button onclick="openUserProfile('${esc(u.handle)}')" class="flex items-center gap-3 min-w-0 text-left flex-1">
+              <img src="${esc(u.avatar || defaultAvatar(u.name))}" class="w-10 h-10 rounded-full object-cover shrink-0" />
+              <div class="min-w-0">
+                <div class="text-sm font-bold truncate">${esc(u.name)}</div>
+                <div class="text-xs truncate" style="color:var(--muted)">${esc(u.handle)} · ${esc(u.status || 'Online')}</div>
+              </div>
+            </button>
+            <button onclick="openHumanDm('${esc(u.handle)}')" class="px-3 py-1.5 text-xs font-bold ad-btn shrink-0">Написать</button>
+          </div>
+        `).join('') || `<p class="text-xs py-6 text-center" style="color:var(--muted)">Других пользователей пока нет.</p>`}
+      </div>
+    </div>
+  `;
+}
+
+async function handleJuiceImageUpload(e) {
+  const f = e.target.files?.[0]; if (!f) return;
+  try {
+    juiceUploadImg = await compressImage(f, 700, 700, 0.76);
+    renderJuiceView();
+  } catch (err) { showToast('Ошибка фото'); }
+}
+
+async function publishJuicePost() {
+  if (!state.currentUser) return openAuthModal('register');
+  const txt = document.getElementById('juiceInput').value.trim();
+  if (!txt && !juiceUploadImg) return showToast('Напиши текст или прикрепи фото');
+  const u = getCurrentUserObj();
+  const id = 'jp_' + Date.now();
+  const post = {
+    id,
+    author: u.name,
+    handle: u.handle,
+    avatar: u.avatar,
+    text: txt,
+    image: juiceUploadImg || '',
+    category: document.getElementById('juiceCategory').value,
+    likes: 0,
+    likedBy: [],
+    replies: [],
+    ts: Date.now()
+  };
+  cloud.juice[id] = post;
+  juiceUploadImg = '';
+  renderJuiceView();
+  try { await fbReq(`juice/${id}`, 'PUT', post); } catch (e) { showToast('Ошибка публикации'); }
+}
+
+async function likeJuicePost(id) {
+  if (!state.currentUser) return openAuthModal('register');
+  const p = cloud.juice[id]; if (!p) return;
+  if (!Array.isArray(p.likedBy)) p.likedBy = [];
+  if (p.likedBy.includes(state.currentUser)) {
+    p.likedBy = p.likedBy.filter(x => x !== state.currentUser);
+  } else {
+    p.likedBy.push(state.currentUser);
+    pushNotification(p.handle, { type: 'like_post', from: state.currentUser, preview: (p.text||'Пост с фото').slice(0, 40) });
+  }
+  p.likes = p.likedBy.length;
+  renderJuiceView();
+  fbReq(`juice/${id}`, 'PATCH', { likedBy: p.likedBy, likes: p.likes }).catch(() => {});
+}
+
+async function replyJuicePost(id) {
+  if (!state.currentUser) return openAuthModal('register');
+  const p = cloud.juice[id]; if (!p) return;
+  const txt = prompt('Комментарий:');
+  if (!txt || !txt.trim()) return;
+  const u = getCurrentUserObj();
+  if (!Array.isArray(p.replies)) p.replies = [];
+  p.replies.push({ author: u.name, handle: u.handle, text: txt.trim(), ts: Date.now() });
+  renderJuiceView();
+  fbReq(`juice/${id}/replies`, 'PUT', p.replies).catch(() => {});
+}
+
+async function deleteJuicePost(id) {
+  if (!confirm('Удалить запись?')) return;
+  delete cloud.juice[id];
+  renderJuiceView();
+  fbReq(`juice/${id}`, 'DELETE').catch(() => {});
+}
+
+// ==================== HUMAN DMS ====================
+function dmRoomId(h1, h2) {
+  return 'dm_' + [fbKey(h1), fbKey(h2)].sort().join('__');
+}
+function openHumanDm(peerHandle) {
+  if (!state.currentUser) return openAuthModal('register');
+  currentDmPeer = peerHandle;
+  currentDmRoom = dmRoomId(state.currentUser, peerHandle);
+  const peer = getUser(peerHandle);
+  document.getElementById('humanChatTitle').textContent = peer ? peer.name : peerHandle;
+  document.getElementById('humanChatSub').textContent = peerHandle;
+  openView('human-dm');
+  renderHumanMsgs();
+}
+function renderHumanMsgs() {
+  const box = document.getElementById('humanMessages');
+  const msgs = cloud.dms[currentDmRoom] || [];
+  box.innerHTML = msgs.map(m => {
+    const mine = m.from === state.currentUser;
+    return `
+      <div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+        <div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-sm" style="background:${mine ? 'var(--accent-soft)' : 'var(--surface-2)'}">
+          <div class="text-[10px] mb-0.5 opacity-70">${esc(m.from)} · ${formatTime(m.ts)}</div>
+          <div class="whitespace-pre-wrap">${esc(m.text)}</div>
+        </div>
+      </div>
+    `;
+  }).join('') || `<div class="text-center text-xs py-10" style="color:var(--muted)">Напиши первое сообщение...</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+async function sendHumanMsg() {
+  const inp = document.getElementById('humanInput');
+  const text = inp.value.trim(); if (!text) return;
+  inp.value = '';
+  if (!Array.isArray(cloud.dms[currentDmRoom])) cloud.dms[currentDmRoom] = [];
+  cloud.dms[currentDmRoom].push({ from: state.currentUser, text, ts: Date.now() });
+  renderHumanMsgs();
+  try { await fbReq(`dms/${currentDmRoom}`, 'PUT', cloud.dms[currentDmRoom]); } catch (e) { showToast('Ошибка отправки'); }
+}
+
+// ==================== PROFILE (TWITTER / TIKTOK STYLE) ====================
+function handleDockProfileTap() {
+  if (!state.currentUser) return openAuthModal('register');
+  openUserProfile(state.currentUser);
+}
+
+function openUserProfile(handle) {
+  if (!handle) return;
+  viewingProfileHandle = handle;
+  profileActiveTab = 'bots';
+  openView('profile');
+}
+
+function renderProfileView() {
+  const handle = viewingProfileHandle || state.currentUser;
+  const u = getUser(handle);
+  const el = document.getElementById('view-profile');
+  if (!u) {
+    el.innerHTML = `<div class="p-6 text-center space-y-3"><p class="text-sm">Профиль не найден.</p><button onclick="openView('home')" class="px-4 py-2 text-xs ad-btn">На главную</button></div>`;
+    return;
+  }
+
+  const isMe = state.currentUser === u.handle;
+  const isUserOwner = cloud.meta.ownerHandle === u.handle;
+  const followers = u.followers || [];
+  const following = u.following || [];
+  const isFollowing = state.currentUser && followers.includes(state.currentUser);
+
+  // Public bots for everyone; private bots ONLY visible to the user themselves under lock icon
+  const allUserBots = getBotsArray().filter(b => b.creator === u.handle);
+  const visibleBots = allUserBots.filter(b => b.isPublic !== false || isMe);
+  const totalLikes = allUserBots.reduce((sum, b) => sum + (b.likes || 0), 0);
+  const userJuicePosts = getJuiceArray().filter(p => p.handle === u.handle);
+  const likedBots = getBotsArray().filter(b => (b.likedBy || []).includes(u.handle) && (b.isPublic !== false || b.creator === state.currentUser));
+
+  el.innerHTML = `
+    <div class="max-w-2xl mx-auto pb-14">
+      <!-- TOP STICKY BAR -->
+      <div class="sticky top-0 z-20 px-4 py-2.5 flex items-center justify-between glass border-b" style="border-color:var(--border)">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <div class="min-w-0">
+            <div class="font-bold text-sm truncate">${esc(u.name)} ${isUserOwner ? '👑' : ''}</div>
+            <div class="text-[11px]" style="color:var(--muted)">${visibleBots.length} ботов</div>
+          </div>
+        </div>
+        ${isMe ? `
+          <div class="flex items-center gap-1.5">
+            ${isOwner() ? `<button onclick="openView('admin')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ad-btn">👑 Админ</button>` : ''}
+            <button onclick="openNotifications()" class="p-2 rounded-xl ad-surface-2" title="Уведомления"><i data-lucide="bell" class="w-4 h-4"></i></button>
+            <button onclick="openView('settings')" class="p-2 rounded-xl ad-surface-2" title="Настройки"><i data-lucide="settings" class="w-4 h-4"></i></button>
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- BANNER -->
+      <div class="relative">
+        <div class="w-full h-36 sm:h-44 overflow-hidden" style="background:linear-gradient(135deg,var(--accent-soft),var(--surface-2))">
+          ${u.banner ? `<img src="${esc(u.banner)}" class="w-full h-full object-cover" />` : ''}
+        </div>
+        <div class="px-4 flex items-end justify-between -mt-11 relative z-10">
+          <img src="${esc(u.avatar || defaultAvatar(u.name))}" class="w-22 h-22 w-[88px] h-[88px] rounded-full object-cover border-4 shadow-xl" style="border-color:var(--bg);background:var(--surface)" />
+          <div class="flex items-center gap-2 pb-1">
+            ${isMe ? `
+              <button onclick="openEditProfile()" class="px-3.5 py-1.5 rounded-full text-xs font-bold ad-surface-2">Редактировать</button>
+              <button onclick="openBotEditor(null)" class="px-3.5 py-1.5 rounded-full text-xs font-bold ad-btn">+ Бот</button>
+            ` : `
+              <button onclick="openHumanDm('${esc(u.handle)}')" class="p-2 rounded-full ad-surface-2" title="Написать в ЛС"><i data-lucide="mail" class="w-4 h-4"></i></button>
+              <button onclick="toggleFollow('${esc(u.handle)}')" class="px-4 py-1.5 rounded-full text-xs font-bold ${isFollowing ? 'ad-surface-2' : 'ad-btn'}">${isFollowing ? 'Вы подписаны' : 'Подписаться'}</button>
+            `}
+          </div>
+        </div>
+      </div>
+
+      <!-- IDENTITY & STATS (Twitter / TikTok crisp style) -->
+      <div class="px-4 pt-3 space-y-2.5">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h2 class="font-black text-xl tracking-tight">${esc(u.name)}</h2>
+            ${isUserOwner ? `<span class="text-xs px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-soft);color:#fff">Owner</span>` : ''}
+          </div>
+          <div class="text-xs flex items-center gap-2" style="color:var(--muted)">
+            <span>${esc(u.handle)}</span>
+            ${u.status ? `<span>·</span><span class="text-emerald-400/90">${esc(u.status)}</span>` : ''}
+          </div>
+        </div>
+
+        ${u.bio ? `<p class="text-sm leading-snug whitespace-pre-wrap">${esc(u.bio)}</p>` : ''}
+
+        <!-- TIKTOK/TWITTER STATS ROW -->
+        <div class="flex items-center gap-5 pt-1 text-xs">
+          <div><b class="text-sm">${following.length}</b> <span style="color:var(--muted)">Подписки</span></div>
+          <div><b class="text-sm">${followers.length}</b> <span style="color:var(--muted)">Подписчики</span></div>
+          <div><b class="text-sm">${totalLikes}</b> <span style="color:var(--muted)">Лайки</span></div>
+        </div>
+
+        ${isMe ? `
+          <div class="flex gap-2 pt-1">
+            <button onclick="openView('juice')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ad-surface-2">🍊 Открыть Juice</button>
+            <button onclick="signOut()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-red-400 ad-surface-2">Выйти</button>
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- CLEAN TABS -->
+      <div class="flex border-b mt-4 text-xs" style="border-color:var(--border)">
+        <button onclick="profileActiveTab='bots';renderProfileView()" class="flex-1 py-3 ${profileActiveTab==='bots'?'tab-underline':'tab-idle'}">Боты (${visibleBots.length})</button>
+        <button onclick="profileActiveTab='posts';renderProfileView()" class="flex-1 py-3 ${profileActiveTab==='posts'?'tab-underline':'tab-idle'}">Juice (${userJuicePosts.length})</button>
+        <button onclick="profileActiveTab='likes';renderProfileView()" class="flex-1 py-3 ${profileActiveTab==='likes'?'tab-underline':'tab-idle'}">Нравится (${likedBots.length})</button>
+      </div>
+
+      <!-- TAB CONTENT -->
+      <div class="p-3.5">
+        ${profileActiveTab === 'bots' ? (
+          visibleBots.length ? `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              ${visibleBots.map(b => `
+                <div class="ad-card overflow-hidden relative group">
+                  <div onclick="openBotDossier('${esc(b.id)}')" class="cursor-pointer">
+                    <div class="relative">
+                      <img src="${esc(b.avatar)}" class="w-full h-44 object-cover" onerror="this.src='${defaultAvatar(b.name)}'" />
+                      ${b.isPublic === false ? `
+                        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-black/80 text-white flex items-center gap-1 border border-white/15">
+                          🔒 Приватный
+                        </div>
+                      ` : ''}
+                    </div>
+                    <div class="p-2.5 space-y-0.5">
+                      <div class="font-bold text-xs truncate">${esc(b.name)}</div>
+                      <div class="text-[10px]" style="color:var(--muted)">♥ ${b.likes||0} · 👁 ${b.views||0}</div>
+                    </div>
+                  </div>
+                  ${(isMe || isOwner()) ? `
+                    <button onclick="openBotEditor('${esc(b.id)}')" class="absolute top-2 right-2 w-7 h-7 rounded-lg bg-black/75 text-white flex items-center justify-center text-xs" title="Редактировать">✏️</button>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="text-center text-xs py-10" style="color:var(--muted)">Здесь пока нет ботов.</p>`
+        ) : ''}
+
+        ${profileActiveTab === 'posts' ? (
+          userJuicePosts.length ? `
+            <div class="space-y-2.5">
+              ${userJuicePosts.map(p => `
+                <div class="ad-card p-3.5 space-y-1.5">
+                  <div class="text-[11px] flex justify-between" style="color:var(--muted)">
+                    <span>${formatTime(p.ts)}</span>
+                    ${p.category==='commission' ? `<span class="text-amber-400 font-bold">Заказ</span>` : ''}
+                  </div>
+                  <p class="text-sm whitespace-pre-wrap">${esc(p.text)}</p>
+                  ${p.image ? `<img src="${esc(p.image)}" class="w-full max-h-60 object-cover rounded-xl mt-1" />` : ''}
+                  <div class="text-[11px]" style="color:var(--muted)">♥ ${p.likes||0} · 💬 ${(p.replies||[]).length}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="text-center text-xs py-10" style="color:var(--muted)">Постов в Juice пока нет.</p>`
+        ) : ''}
+
+        ${profileActiveTab === 'likes' ? (
+          likedBots.length ? `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              ${likedBots.map(b => `
+                <div onclick="openBotDossier('${esc(b.id)}')" class="ad-card overflow-hidden cursor-pointer">
+                  <img src="${esc(b.avatar)}" class="w-full h-40 object-cover" onerror="this.src='${defaultAvatar(b.name)}'" />
+                  <div class="p-2.5"><div class="font-bold text-xs truncate">${esc(b.name)}</div><div class="text-[10px]" style="color:var(--muted)">${esc(b.creator)}</div></div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="text-center text-xs py-10" style="color:var(--muted)">Понравившихся ботов пока нет.</p>`
+        ) : ''}
+      </div>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+async function toggleFollow(targetHandle) {
+  if (!state.currentUser) return openAuthModal('register');
+  const me = getCurrentUserObj();
+  const target = getUser(targetHandle);
+  if (!me || !target || me.handle === target.handle) return;
+
+  if (!Array.isArray(target.followers)) target.followers = [];
+  if (!Array.isArray(me.following)) me.following = [];
+
+  const exists = target.followers.includes(me.handle);
+  if (exists) {
+    target.followers = target.followers.filter(x => x !== me.handle);
+    me.following = me.following.filter(x => x !== target.handle);
+  } else {
+    target.followers.push(me.handle);
+    me.following.push(target.handle);
+    pushNotification(target.handle, { type: 'follow', from: me.handle });
+  }
+  renderProfileView();
+  try {
+    await fbReq(`users/${fbKey(target.handle)}/followers`, 'PUT', target.followers);
+    await fbReq(`users/${fbKey(me.handle)}/following`, 'PUT', me.following);
+  } catch (e) {}
+}
+
+// ==================== EDIT PROFILE (GALLERY AVATAR & BANNER) ====================
+let editProfileDraft = { avatar: '', banner: '' };
+function openEditProfile() {
+  const u = getCurrentUserObj(); if (!u) return;
+  editProfileDraft = { avatar: u.avatar || defaultAvatar(u.name), banner: u.banner || '' };
+  document.getElementById('editAvatarPreview').src = editProfileDraft.avatar;
+  document.getElementById('editBannerPreview').src = editProfileDraft.banner || 'https://placehold.co/800x260/211216/9e8389?text=Banner';
+  document.getElementById('editDisplayName').value = u.name || '';
+  document.getElementById('editStatusText').value = u.status || '';
+  document.getElementById('editBioText').value = u.bio || '';
+  document.getElementById('editProfileModal').classList.remove('hidden');
+}
+
+async function handleProfileImageUpload(e, kind) {
+  const f = e.target.files?.[0]; if (!f) return;
+  try {
+    const dataUrl = kind === 'banner'
+      ? await compressImage(f, 900, 360, 0.78)
+      : await compressImage(f, 360, 360, 0.78);
+    editProfileDraft[kind] = dataUrl;
+    document.getElementById(kind === 'banner' ? 'editBannerPreview' : 'editAvatarPreview').src = dataUrl;
+  } catch (err) { showToast('Ошибка загрузки фото'); }
+}
+
+async function saveProfileEdits() {
+  const u = getCurrentUserObj(); if (!u) return;
+  u.avatar = editProfileDraft.avatar;
+  u.banner = editProfileDraft.banner;
+  u.name = document.getElementById('editDisplayName').value.trim() || u.name;
+  u.status = document.getElementById('editStatusText').value.trim();
+  u.bio = document.getElementById('editBioText').value.trim();
+  closeModal('editProfileModal');
+  updateDock();
+  renderProfileView();
+  try {
+    await fbReq(`users/${fbKey(u.handle)}`, 'PATCH', {
+      avatar: u.avatar, banner: u.banner, name: u.name, status: u.status, bio: u.bio
+    });
+    showToast('Профиль обновлён');
+  } catch (e) { showToast('Ошибка сохранения профиля'); }
+}
+
+// ==================== NOTIFICATIONS (ONLY LIKES & FOLLOWERS) ====================
+function openNotifications() {
+  if (!state.currentUser) return openAuthModal('register');
+  openView('notifications');
+  const u = getCurrentUserObj();
+  if (u && Array.isArray(u.notifications) && u.notifications.some(n => !n.read)) {
+    u.notifications.forEach(n => n.read = true);
+    updateDock();
+    fbReq(`users/${fbKey(u.handle)}/notifications`, 'PUT', u.notifications).catch(() => {});
+  }
+}
+
+function renderNotificationsView() {
+  const u = getCurrentUserObj();
+  const list = (u?.notifications || []).filter(n => ['like_bot','like_post','follow'].includes(n.type));
+  document.getElementById('view-notifications').innerHTML = `
+    <header class="px-4 py-3 border-b flex items-center justify-between glass shrink-0" style="border-color:var(--border)">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+        <h2 class="font-bold text-sm">Уведомления</h2>
+      </div>
+      <span class="text-[11px]" style="color:var(--muted)">Лайки и подписчики</span>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4">
+      <div class="max-w-xl mx-auto space-y-2">
+        ${list.length ? list.map(n => {
+          let icon = '♥', text = '', click = `openUserProfile('${esc(n.from)}')`;
+          if (n.type === 'follow') { icon = '👤'; text = `<b>${esc(n.from)}</b> подписался(ась) на тебя`; }
+          if (n.type === 'like_bot') { icon = '♥'; text = `<b>${esc(n.from)}</b> лайкнул(а) твоего бота «${esc(n.botName)}»`; click = `openBotDossier('${esc(n.botId)}')`; }
+          if (n.type === 'like_post') { icon = '♥'; text = `<b>${esc(n.from)}</b> лайкнул(а) твой пост в Juice: «${esc(n.preview)}»`; click = `openView('juice')`; }
+          return `
+            <button onclick="${click}" class="w-full p-3.5 rounded-2xl ad-card flex items-center gap-3 text-left">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center ad-surface-2 text-sm shrink-0">${icon}</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs leading-snug">${text}</div>
+                <div class="text-[10px] mt-0.5" style="color:var(--muted)">${formatTime(n.ts)}</div>
+              </div>
+            </button>
+          `;
+        }).join('') : `<div class="text-center py-14 text-xs" style="color:var(--muted)">Пока нет уведомлений о лайках и подписчиках.</div>`}
+      </div>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+// ==================== SETTINGS ====================
+function renderSettingsView() {
+  const isVip = isOwner() || (cloud.meta.vipHandles || []).includes(state.currentUser);
+  document.getElementById('view-settings').innerHTML = `
+    <header class="px-4 py-3 border-b flex items-center gap-2.5 glass shrink-0" style="border-color:var(--border)">
+      <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+      <h2 class="font-bold text-sm">Настройки</h2>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4 pb-12">
+      <div class="max-w-xl mx-auto space-y-4">
+        <div class="ad-card p-4 space-y-3">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Внешний вид и язык</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <select onchange="applyTheme(this.value)" class="px-3 py-2.5 text-sm ad-input">
+              <option value="crimson" ${state.theme==='crimson'?'selected':''}>Crimson Dark</option>
+              <option value="obsidian" ${state.theme==='obsidian'?'selected':''}>Obsidian</option>
+              <option value="forest" ${state.theme==='forest'?'selected':''}>Forest</option>
+              <option value="paper" ${state.theme==='paper'?'selected':''}>Paper Light</option>
+            </select>
+            <select onchange="applyLanguage(this.value)" class="px-3 py-2.5 text-sm ad-input">
+              <option value="ru" ${state.lang==='ru'?'selected':''}>Русский</option>
+              <option value="en" ${state.lang==='en'?'selected':''}>English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ad-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">ИИ и ролевая</div>
+            <span class="text-[11px]" style="color:var(--muted)">${isVip ? '∞ VIP' : `${state.usageToday} / ${state.dailyLimit}`}</span>
+          </div>
+          <select id="setProv" class="w-full px-3 py-2.5 text-sm ad-input">
+            <option value="gemini" ${state.ai.provider==='gemini'?'selected':''}>Google Gemini API</option>
+            <option value="openrouter" ${state.ai.provider==='openrouter'?'selected':''}>OpenRouter API</option>
+          </select>
+          <input id="setKey" type="password" value="${esc(state.ai.apiKey)}" placeholder="Твой API ключ (хранится только у тебя)" class="w-full px-3.5 py-2.5 text-sm ad-input" />
+          <textarea id="setPersona" rows="2" placeholder="Твоя персона для ролевых..." class="w-full px-3.5 py-2 text-xs ad-input resize-none">${esc(state.ai.persona)}</textarea>
+          <textarea id="setMemory" rows="2" placeholder="Общая память (факты о тебе)..." class="w-full px-3.5 py-2 text-xs ad-input resize-none">${esc(state.ai.memory)}</textarea>
+          <textarea id="setStyle" rows="3" placeholder="Стиль и правила ответов ботов..." class="w-full px-3.5 py-2 text-xs ad-input resize-none">${esc(state.ai.style)}</textarea>
+          <button onclick="saveAiSettings()" class="w-full py-2.5 text-sm font-bold ad-btn">Сохранить настройки ИИ</button>
+        </div>
+
+        <button onclick="if(confirm('Очистить все локальные RP-чаты?')){state.rpChats={};saveLocal();showToast('Чаты очищены')}" class="w-full py-2.5 rounded-xl text-xs font-bold text-red-400 ad-surface-2">Очистить все RP-чаты</button>
+        <p class="text-center text-[11px] pt-3" style="color:var(--muted)">made by lundgren, don't try to find me please! jokes, always open to your feedbacks and help!</p>
+      </div>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+function saveAiSettings() {
+  state.ai.provider = document.getElementById('setProv').value;
+  state.ai.apiKey = document.getElementById('setKey').value.trim();
+  state.ai.persona = document.getElementById('setPersona').value.trim();
+  state.ai.memory = document.getElementById('setMemory').value.trim();
+  state.ai.style = document.getElementById('setStyle').value.trim();
+  saveLocal();
+  showToast('Настройки ИИ сохранены');
+}
+
+// ==================== OWNER CONTROL CENTER (USERS, STATS, GA4, MODERATION) ====================
+function renderAdminView() {
+  if (!isOwner()) return openView('home');
+  const users = Object.values(cloud.users || {}).sort((a,b) => (b.joinedAt||0) - (a.joinedAt||0));
+  const bots = getBotsArray();
+  const totalViews = bots.reduce((s, b) => s + (b.views || 0), 0);
+  const totalLikes = bots.reduce((s, b) => s + (b.likes || 0), 0);
+  const today = new Date().toISOString().slice(0,10);
+  const todayVisits = cloud.analytics?.daily?.[today] || 0;
+
+  document.getElementById('view-admin').innerHTML = `
+    <header class="px-4 py-3 border-b flex items-center justify-between glass shrink-0" style="border-color:var(--border)">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openView('home')" class="p-2 rounded-xl ad-surface-2"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+        <h2 class="font-bold text-sm">👑 Панель владельца</h2>
+      </div>
+      <button onclick="syncCloud(false)" class="px-3 py-1.5 rounded-xl text-xs font-bold ad-surface-2">↻ Обновить</button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-4 pb-14">
+      <div class="max-w-2xl mx-auto space-y-4">
+
+        <!-- REAL ANALYTICS GRID -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="ad-card p-3.5"><div class="text-[11px]" style="color:var(--muted)">Визиты (сегодня / всего)</div><div class="text-lg font-black mt-0.5">${todayVisits} / ${cloud.analytics.totalVisits || 0}</div></div>
+          <div class="ad-card p-3.5"><div class="text-[11px]" style="color:var(--muted)">Пользователи</div><div class="text-lg font-black mt-0.5">${users.length}</div></div>
+          <div class="ad-card p-3.5"><div class="text-[11px]" style="color:var(--muted)">Боты (публ / всего)</div><div class="text-lg font-black mt-0.5">${bots.filter(b=>b.isPublic!==false).length} / ${bots.length}</div></div>
+          <div class="ad-card p-3.5"><div class="text-[11px]" style="color:var(--muted)">Просмотры / Лайки</div><div class="text-lg font-black mt-0.5">${totalViews} / ${totalLikes}</div></div>
+        </div>
+
+        <!-- GOOGLE / FIREBASE LIVE LINKS -->
+        <div class="ad-card p-4 space-y-3">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Аналитика Google и Firebase</div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://console.firebase.google.com/project/appleday-192d6/database/appleday-192d6-default-rtdb/data" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-bold ad-btn">🔥 Открыть базу Firebase</a>
+            <a href="https://analytics.google.com/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-bold ad-surface-2">📊 Открыть Google Analytics</a>
+            <button onclick="toggleBrandName()" class="px-3.5 py-2 rounded-xl text-xs font-bold ad-surface-2">Бренд: ${esc(cloud.meta.brand)}</button>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <input id="adminGaId" value="${esc(cloud.meta.gaId || '')}" placeholder="Google Analytics ID (напр. G-XXXXXXXXXX)" class="flex-1 px-3 py-2 text-xs ad-input" />
+            <button onclick="saveAdminGaId()" class="px-3.5 py-2 text-xs font-bold ad-btn">Подключить</button>
+          </div>
+        </div>
+
+        <!-- REGISTERED USERS REGISTRY -->
+        <div class="ad-card p-4 space-y-3">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Зарегистрированные пользователи (${users.length})</div>
+          <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            ${users.map(u => {
+              const uBots = bots.filter(b => b.creator === u.handle).length;
+              const isVip = (cloud.meta.vipHandles || []).includes(u.handle);
+              return `
+                <div class="p-2.5 rounded-xl ad-surface-2 flex items-center justify-between gap-2 text-xs">
+                  <button onclick="openUserProfile('${esc(u.handle)}')" class="flex items-center gap-2.5 min-w-0 text-left flex-1">
+                    <img src="${esc(u.avatar || defaultAvatar(u.name))}" class="w-8 h-8 rounded-full object-cover shrink-0" />
+                    <div class="min-w-0">
+                      <div class="font-bold truncate">${esc(u.name)} ${u.handle===cloud.meta.ownerHandle?'👑':''} ${isVip?'⭐':''} ${u.banned?'🚫':''}</div>
+                      <div class="text-[10px]" style="color:var(--muted)">${esc(u.handle)} · Ботов: ${uBots} · Подп: ${(u.followers||[]).length}</div>
+                    </div>
+                  </button>
+                  ${u.handle !== cloud.meta.ownerHandle ? `
+                    <div class="flex gap-1 shrink-0">
+                      <button onclick="toggleVipUser('${esc(u.handle)}')" class="px-2 py-1 rounded-lg text-[10px] font-bold ${isVip ? 'ad-btn' : 'ad-surface'}">VIP</button>
+                      <button onclick="toggleBanUser('${esc(u.handle)}')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-red-700/80 text-white">${u.banned ? 'Разбан' : 'Бан'}</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- ALL BOTS MODERATION -->
+        <div class="ad-card p-4 space-y-3">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Все боты на сайте (${bots.length})</div>
+          <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            ${bots.map(b => `
+              <div class="p-2.5 rounded-xl ad-surface-2 flex items-center justify-between gap-2 text-xs">
+                <div onclick="openBotDossier('${esc(b.id)}')" class="min-w-0 flex-1 cursor-pointer">
+                  <div class="font-bold truncate">${b.isPublic===false?'🔒 ':''}${esc(b.name)}</div>
+                  <div class="text-[10px]" style="color:var(--muted)">${esc(b.creator)} · 👁 ${b.views||0} · ♥ ${b.likes||0}</div>
+                </div>
+                <div class="flex gap-1 shrink-0">
+                  <button onclick="openBotEditor('${esc(b.id)}')" class="px-2 py-1 rounded-lg ad-surface">✏️</button>
+                  <button onclick="deleteBot('${esc(b.id)}')" class="px-2 py-1 rounded-lg bg-red-700 text-white font-bold">Удалить</button>
+                </div>
+              </div>
+            `).join('') || `<div class="text-xs" style="color:var(--muted)">Ботов пока нет.</div>`}
+          </div>
+        </div>
+
+        <div class="ad-card p-4 space-y-2">
+          <div class="text-xs font-black uppercase tracking-wider" style="color:var(--muted)">Лог ошибок</div>
+          <pre class="text-[10px] p-2.5 rounded-xl ad-surface-2 overflow-x-auto">${esc(state.errorLog.join('\n') || 'Ошибок нет.')}</pre>
+        </div>
+      </div>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+async function saveAdminGaId() {
+  cloud.meta.gaId = document.getElementById('adminGaId').value.trim();
+  await fbReq('meta/gaId', 'PUT', cloud.meta.gaId);
+  if (cloud.meta.gaId) injectGA(cloud.meta.gaId);
+  showToast('Google Analytics сохранён');
+}
+async function toggleBrandName() {
+  cloud.meta.brand = cloud.meta.brand === 'Appleday' ? 'Lundrenland' : 'Appleday';
+  document.getElementById('siteBrandName').textContent = cloud.meta.brand;
+  await fbReq('meta/brand', 'PUT', cloud.meta.brand);
+  renderAdminView();
+}
+async function toggleVipUser(handle) {
+  if (!Array.isArray(cloud.meta.vipHandles)) cloud.meta.vipHandles = [];
+  if (cloud.meta.vipHandles.includes(handle)) cloud.meta.vipHandles = cloud.meta.vipHandles.filter(x => x !== handle);
+  else cloud.meta.vipHandles.push(handle);
+  await fbReq('meta/vipHandles', 'PUT', cloud.meta.vipHandles);
+  renderAdminView();
+}
+async function toggleBanUser(handle) {
+  const k = fbKey(handle);
+  const u = cloud.users[k]; if (!u) return;
+  u.banned = !u.banned;
+  await fbReq(`users/${k}/banned`, 'PUT', u.banned);
+  renderAdminView();
+  showToast(u.banned ? 'Пользователь забанен' : 'Разбанен');
+}
+
+// ==================== AUTH & DOCK ====================
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+function openAuthModal(mode) {
+  switchAuthTab(mode);
+  const banner = document.getElementById('ownerSlotBanner');
+  banner.innerHTML = !cloud.meta.ownerHandle
+    ? '👑 <b>Слот владельца свободен</b> — первый аккаунт получит полные права админа.'
+    : `🔒 Владелец платформы: <b>${esc(cloud.meta.ownerHandle)}</b>`;
+  document.getElementById('authModal').classList.remove('hidden');
+}
+function switchAuthTab(m) {
+  authMode = m;
+  document.getElementById('authName').classList.toggle('hidden', m === 'signin');
+  document.getElementById('tabSignIn').className = m==='signin' ? 'px-3 py-1.5 rounded-xl text-xs font-bold ad-btn' : 'px-3 py-1.5 rounded-xl text-xs font-bold ad-surface-2';
+  document.getElementById('tabRegister').className = m==='register' ? 'px-3 py-1.5 rounded-xl text-xs font-bold ad-btn' : 'px-3 py-1.5 rounded-xl text-xs font-bold ad-surface-2';
+}
+async function submitAuth() {
+  let h = document.getElementById('authHandle').value.trim().toLowerCase().replace(/[^a-z0-9_@]/g, '');
+  if (!h.startsWith('@')) h = '@' + h;
+  const pass = document.getElementById('authPass').value.trim();
+  const name = document.getElementById('authName').value.trim() || h.slice(1);
+  const err = document.getElementById('authErr');
+
+  if (h.length < 3 || pass.length < 3) {
+    err.textContent = 'Минимум 3 символа для @username (латиница) и пароля.';
+    err.classList.remove('hidden'); return;
+  }
+
+  await syncCloud(true);
+  const k = fbKey(h);
+
+  if (authMode === 'register') {
+    if (cloud.users[k]) {
+      err.textContent = 'Этот @username уже занят.';
+      err.classList.remove('hidden'); return;
+    }
+    const newUser = {
+      handle: h, name, pass, status: 'Online', bio: '',
+      avatar: defaultAvatar(name), banner: '',
+      followers: [], following: [], notifications: [],
+      joinedAt: Date.now(), banned: false
+    };
+    cloud.users[k] = newUser;
+    await fbReq(`users/${k}`, 'PUT', newUser);
+    if (!cloud.meta.ownerHandle) {
+      cloud.meta.ownerHandle = h;
+      await fbReq('meta/ownerHandle', 'PUT', h);
+    }
+    state.currentUser = h;
+  } else {
+    const existing = cloud.users[k];
+    if (!existing || existing.pass !== pass) {
+      err.textContent = 'Неверный логин или пароль.';
+      err.classList.remove('hidden'); return;
+    }
+    if (existing.banned) {
+      err.textContent = 'Этот аккаунт заблокирован владельцем.';
+      err.classList.remove('hidden'); return;
+    }
+    state.currentUser = h;
+  }
+
+  err.classList.add('hidden');
+  saveLocal();
+  updateDock();
+  closeModal('authModal');
+  showToast(isOwner() ? 'Добро пожаловать, Владелец 👑' : 'Вы вошли в аккаунт');
+}
+
+function signOut() {
+  state.currentUser = null;
+  saveLocal();
+  updateDock();
+  openView('home');
+  showToast('Вы вышли из аккаунта');
+}
+
+function updateDock() {
+  const u = getCurrentUserObj();
+  document.getElementById('dockName').textContent = u ? (u.name + (isOwner() ? ' 👑' : '')) : 'Гость';
+  document.getElementById('dockStatus').textContent = u ? (u.status || u.handle) : 'Нажми, чтобы войти';
+  document.getElementById('dockAvatar').src = u ? (u.avatar || defaultAvatar(u.name)) : defaultAvatar('?');
+  document.getElementById('dockAuthBtn').classList.toggle('hidden', !!u);
+
+  const unread = (u?.notifications || []).filter(n => !n.read && ['like_bot','like_post','follow'].includes(n.type)).length;
+  const badge = document.getElementById('dockNotifBadge');
+  const hDot = document.getElementById('headerNotifDot');
+  badge.textContent = unread > 9 ? '9+' : unread;
+  badge.classList.toggle('hidden', unread === 0);
+  hDot.classList.toggle('hidden', unread === 0);
+}
+
+// ==================== THEME, LANG & CAPTCHA ====================
 function applyTheme(t) {
   state.theme = t;
   document.body.setAttribute('data-theme', t);
-  saveState();
+  saveLocal();
 }
 function applyLanguage(l) {
   state.lang = l;
-  const dict = I18N[l] || I18N.en;
+  const dict = I18N[l] || I18N.ru;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
     if (dict[k]) el.textContent = dict[k];
   });
   document.getElementById('splashText').textContent = dict.splash;
-  saveState();
+  saveLocal();
 }
 
 function generateCaptcha() {
@@ -474,19 +2586,19 @@ function generateCaptcha() {
   captchaCode = Array.from({length:5}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
   const c = document.getElementById('captchaCanvas');
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#1b0e11'; ctx.fillRect(0,0,c.width,c.height);
-  for (let i=0;i<18;i++) {
-    ctx.strokeStyle = 'rgba(166,58,75,0.35)';
+  ctx.fillStyle = '#160c0f'; ctx.fillRect(0,0,c.width,c.height);
+  for (let i=0;i<16;i++) {
+    ctx.strokeStyle = 'rgba(184,59,80,0.35)';
     ctx.beginPath(); ctx.moveTo(Math.random()*280, Math.random()*72); ctx.lineTo(Math.random()*280, Math.random()*72); ctx.stroke();
   }
-  ctx.font = 'bold 30px monospace'; ctx.fillStyle = '#f3e8ea';
+  ctx.font = 'bold 30px monospace'; ctx.fillStyle = '#f5ecee';
   for (let i=0;i<captchaCode.length;i++) {
-    ctx.save(); ctx.translate(34+i*46, 46); ctx.rotate((Math.random()-0.5)*0.45);
+    ctx.save(); ctx.translate(34+i*46, 46); ctx.rotate((Math.random()-0.5)*0.4);
     ctx.fillText(captchaCode[i], 0, 0); ctx.restore();
   }
   const a = Math.floor(Math.random()*8)+2, b = Math.floor(Math.random()*7)+1;
   captchaAns = a + b;
-  document.getElementById('captchaMathQ').textContent = `Logic check: ${a} + ${b} =`;
+  document.getElementById('captchaMathQ').textContent = `Проверка: ${a} + ${b} =`;
 }
 function verifyCaptcha() {
   const code = document.getElementById('captchaInput').value.trim().toUpperCase();
@@ -497,559 +2609,39 @@ function verifyCaptcha() {
     sessionStorage.setItem('ad_captcha_ok', '1');
   } else {
     captchaFails++;
-    err.textContent = captchaFails >= 3 ? 'Too many tries. Wait a moment & retry.' : 'Wrong code or math answer.';
+    err.textContent = captchaFails >= 3 ? 'Слишком много попыток. Проверь код внимательнее.' : 'Неверный код или ответ.';
     err.classList.remove('hidden');
     generateCaptcha();
   }
 }
 
-function toggleSidebar() {
-  const s = document.getElementById('leftSidebar');
-  const expanded = s.classList.toggle('w-56');
-  s.classList.toggle('w-[68px]', !expanded);
-  document.querySelectorAll('.side-label').forEach(el => el.classList.toggle('hidden', !expanded));
-  document.querySelectorAll('.side-item').forEach(el => {
-    el.classList.toggle('w-full', expanded); el.classList.toggle('justify-start', expanded);
-    el.classList.toggle('w-11', !expanded); el.classList.toggle('justify-center', !expanded);
-  });
-}
-
-function renderActiveChats() {
-  const wrap = document.getElementById('activeChatsList');
-  const ids = Object.keys(state.rpChats);
-  wrap.innerHTML = ids.map(id => {
-    const b = state.bots.find(x => x.id === id); if (!b) return '';
-    return `<button onclick="openRpChat('${b.id}')" class="side-item w-11 h-11 rounded-full flex items-center justify-center gap-2.5 overflow-hidden shrink-0" title="${b.name}">
-      <img src="${b.avatar}" class="w-10 h-10 rounded-full object-cover shrink-0 border" style="border-color:var(--border)"/>
-      <span class="side-label hidden text-xs font-medium truncate">${b.name}</span>
-    </button>`;
-  }).join('');
-}
-
-function openView(name) {
-  ['home','profile','humans','settings','admin'].forEach(v => {
-    document.getElementById('view-'+v).classList.toggle('hidden', v !== name);
-  });
-  if (name === 'home') renderHomeFeed();
-  if (name === 'profile') renderProfile();
-  if (name === 'humans') renderHumans();
-  if (name === 'settings') renderSettings();
-  if (name === 'admin') renderAdmin();
-  lucide.createIcons();
-}
-function closeFullscreen(id) { document.getElementById(id).classList.add('hidden'); }
-
-let activeTag = '';
-function renderHomeFeed() {
-  const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
-  const allTags = [...new Set(state.bots.flatMap(b => b.tags || []))];
-  document.getElementById('hashtagBar').innerHTML =
-    `<button onclick="activeTag='';renderHomeFeed()" class="px-3 py-1 rounded-full text-xs shrink-0 ${!activeTag?'ad-btn':'ad-surface-2'}">All</button>` +
-    allTags.map(t => `<button onclick="activeTag='${t}';renderHomeFeed()" class="px-3 py-1 rounded-full text-xs shrink-0 ${activeTag===t?'ad-btn':'ad-surface-2'}">${t}</button>`).join('');
-
-  const list = state.bots.filter(b => b.isPublic &&
-    (!activeTag || (b.tags||[]).includes(activeTag)) &&
-    (!q || b.name.toLowerCase().includes(q) || b.short.toLowerCase().includes(q) || (b.tags||[]).join(' ').toLowerCase().includes(q))
-  );
-  document.getElementById('botGrid').innerHTML = list.map(b => `
-    <div onclick="openBotDossier('${b.id}')" class="masonry-item ad-card overflow-hidden cursor-pointer">
-      <img src="${b.avatar}" class="w-full object-cover max-h-64" onerror="this.src='https://placehold.co/400x500/261418/f3e8ea?text=Bot'" />
-      <div class="p-2.5 space-y-1">
-        <div class="font-bold text-sm leading-tight">${b.name}</div>
-        <p class="text-xs line-clamp-2" style="color:var(--muted)">${b.short}</p>
-        <div class="flex items-center justify-between text-[11px] pt-1" style="color:var(--muted)">
-          <span>${b.creator}</span>
-          <span>♥ ${b.likes || 0} · 👁 ${b.views || 0}</span>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function openBotDossier(id) {
-  const b = state.bots.find(x => x.id === id); if (!b) return;
-  b.views = (b.views || 0) + 1;
-  saveState();
-  const el = document.getElementById('fs-bot');
-  const liked = (b.likedBy || []).includes(state.currentUser || 'guest');
-  el.innerHTML = `
-    <div class="relative">
-      <img src="${b.avatar}" class="w-full h-80 object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-transparent to-black/40"></div>
-      <button onclick="closeFullscreen('fs-bot')" class="absolute top-4 left-4 px-3 py-1.5 rounded-xl text-xs font-bold ad-surface">← Back</button>
-      ${isOwner() ? `<button onclick="deleteBot('${b.id}')" class="absolute top-4 right-4 px-3 py-1.5 rounded-xl text-xs font-bold bg-red-700 text-white">🗑 Delete Bot</button>` : ''}
-      <div class="absolute bottom-4 left-4 right-4">
-        <div class="text-xs font-semibold uppercase tracking-widest" style="color:var(--muted)">${b.creator} · ${b.created||'2026'} · 👁 ${b.views}</div>
-        <h2 class="text-2xl font-black">${b.name}</h2>
-      </div>
-    </div>
-    <div class="p-4 space-y-4 max-w-xl mx-auto">
-      <div class="flex gap-2">
-        <button onclick="openRpChat('${b.id}')" class="flex-1 py-3 font-bold text-sm ad-btn">Start Roleplay</button>
-        <button onclick="likeBot('${b.id}')" class="px-4 py-3 rounded-xl text-sm ${liked ? 'ad-btn' : 'ad-surface-2'}">♥ ${b.likes || 0}</button>
-        <button onclick="closeFullscreen('fs-bot');openBite()" class="px-4 py-3 rounded-xl text-sm ad-surface-2">BITE</button>
-      </div>
-      <div class="flex flex-wrap gap-1.5">${(b.tags||[]).map(t=>`<span class="px-2.5 py-1 rounded-full text-xs ad-surface-2">${t}</span>`).join('')}</div>
-      <div class="ad-card p-4 space-y-2">
-        <div class="text-xs font-bold uppercase" style="color:var(--muted)">Dossier</div>
-        <p class="text-sm">${b.short}</p>
-        <p class="text-xs" style="color:var(--muted)">${b.persona||''}</p>
-        ${b.traits?.length ? `<div class="flex flex-wrap gap-1.5 pt-2">${b.traits.map(tr=>`<span class="px-2 py-0.5 rounded text-[11px] border" style="border-color:var(--accent-soft)">${tr}</span>`).join('')}</div>`:''}
-      </div>
-    </div>
-  `;
-  el.classList.remove('hidden');
-}
-
-function likeBot(id) {
-  const b = state.bots.find(x => x.id === id);
-  if (!b) return;
-  if (!b.likedBy) b.likedBy = [];
-  const who = state.currentUser || 'guest';
-  if (b.likedBy.includes(who)) b.likedBy = b.likedBy.filter(x => x !== who);
-  else b.likedBy.push(who);
-  b.likes = b.likedBy.length;
-  saveState();
-  openBotDossier(id);
-}
-
-function deleteBot(id) {
-  if (!isOwner()) return showToast('Owner only');
-  const b = state.bots.find(x => x.id === id);
-  if (!b || !confirm(`Delete bot "${b.name}" permanently?`)) return;
-  state.bots = state.bots.filter(x => x.id !== id);
-  delete state.rpChats[id];
-  saveState();
-  closeFullscreen('fs-bot');
-  renderActiveChats();
-  renderHomeFeed();
-  if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdmin();
-  showToast('Bot deleted');
-}
-
-function openRpChat(id) {
-  closeFullscreen('fs-bot');
-  currentBotId = id;
-  const b = state.bots.find(x => x.id === id); if (!b) return;
-  if (!state.rpChats[id]) state.rpChats[id] = [{ role:'bot', text: b.greeting }];
-  document.getElementById('rpBotAvatar').src = b.avatar;
-  document.getElementById('rpBotName').textContent = b.name;
-  renderRpMessages();
-  renderActiveChats();
-  document.getElementById('fs-rp').classList.remove('hidden');
-  saveState();
-}
-function resetCurrentRp() {
-  const b = state.bots.find(x => x.id === currentBotId); if (!b) return;
-  state.rpChats[currentBotId] = [{ role:'bot', text: b.greeting }];
-  saveState(); renderRpMessages(); showToast('New branch started');
-}
-function renderRpMessages() {
-  const msgs = state.rpChats[currentBotId] || [];
-  const box = document.getElementById('rpMessages');
-  box.innerHTML = msgs.map(m => `
-    <div class="flex ${m.role==='user'?'justify-end':'justify-start'}">
-      <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm whitespace-pre-wrap leading-relaxed"
-           style="background:${m.role==='user'?'var(--accent-soft)':'var(--surface-2)'}">
-        ${m.text.replace(/\*(.*?)\*/g, '<em style="color:var(--muted)">$1</em>')}
-      </div>
-    </div>
-  `).join('');
-  box.scrollTop = box.scrollHeight;
-}
-async function callAI(systemPrompt, messages) {
-  if (!state.ai.apiKey) return '*[Insert your Gemini or OpenRouter API key in Settings to get live AI replies]*';
-  try {
-    if (state.ai.provider === 'gemini') {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.ai.model}:generateContent?key=${state.ai.apiKey}`;
-      const body = {
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: messages.map(m => ({ role: m.role==='user'?'user':'model', parts:[{ text:m.text }] })),
-        generationConfig: { temperature: Number(state.ai.temp) }
-      };
-      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
-      const d = await r.json();
-      return d.candidates?.[0]?.content?.parts?.[0]?.text || '*(No response from Gemini)*';
-    } else {
-      const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method:'POST',
-        headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+state.ai.apiKey },
-        body: JSON.stringify({
-          model: state.ai.openRouterModel,
-          temperature: Number(state.ai.temp),
-          messages: [{ role:'system', content:systemPrompt }, ...messages.map(m => ({ role:m.role==='user'?'user':'assistant', content:m.text }))]
-        })
-      });
-      const d = await r.json();
-      return d.choices?.[0]?.message?.content || '*(No response from OpenRouter)*';
-    }
-  } catch (e) { logErr(e.message); return '*(API error: check your key or VPN)*'; }
-}
-async function sendRpMessage() {
-  const inp = document.getElementById('rpInput');
-  const text = inp.value.trim(); if (!text) return;
-  const isVip = state.currentUser && (isOwner() || state.vipHandles.includes(state.currentUser));
-  if (!isVip && state.usageToday >= state.dailyLimit) return showToast('Daily message limit reached!');
-  inp.value = '';
-  state.rpChats[currentBotId].push({ role:'user', text });
-  state.usageToday++;
-  renderRpMessages();
-  const b = state.bots.find(x => x.id === currentBotId);
-  const sys = `You are ${b.name}. ${b.persona}. Traits: ${(b.traits||[]).join(', ')}. User persona: ${state.ai.persona}. Memory: ${state.ai.memory}. Rules: ${state.ai.style}. Stay in character.`;
-  const reply = await callAI(sys, state.rpChats[currentBotId].slice(-14));
-  state.rpChats[currentBotId].push({ role:'bot', text: reply });
-  saveState(); renderRpMessages();
-}
-
-function openBite() {
-  renderBite();
-  document.getElementById('fs-bite').classList.remove('hidden');
-}
-function getActiveBite() { return state.biteSessions.find(s => s.id === state.activeBiteId) || state.biteSessions[0]; }
-function switchBiteSession(id) { state.activeBiteId = id; saveState(); renderBite(); }
-function renderBite() {
-  const s = getActiveBite();
-  document.getElementById('biteSessionSelect').innerHTML = state.biteSessions.map(x => `<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.title}</option>`).join('');
-  document.getElementById('biteTrendsBar').innerHTML = (s.trends||[]).map(t => `<span class="px-2.5 py-1 rounded-full ad-surface-2 shrink-0">${t}</span>`).join('');
-  document.getElementById('biteFeed').innerHTML = s.posts.map(p => `
-    <div class="p-3.5 space-y-2">
-      <div class="flex items-start gap-2.5">
-        <img src="${p.avatar||'https://placehold.co/80/261418/f3e8ea?text=U'}" class="w-10 h-10 rounded-full object-cover shrink-0 cursor-pointer" onclick="${p.botId?`openBotDossier('${p.botId}')`:''}" />
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between">
-            <div class="text-sm font-bold truncate">${p.author} <span class="font-normal text-xs" style="color:var(--muted)">${p.handle}</span></div>
-            ${p.botId?`<button onclick="openRpChat('${p.botId}')" class="text-[11px] px-2 py-0.5 rounded ad-surface-2">RP →</button>`:''}
-          </div>
-          <p class="text-sm mt-1 whitespace-pre-wrap">${p.text}</p>
-          <div class="flex gap-4 text-xs mt-2" style="color:var(--muted)">
-            <span>💬 ${p.replies.length}</span>
-            <span>♥ ${p.likes || 0}</span>
-          </div>
-          ${p.replies.length ? `<div class="mt-2 pl-3 border-l space-y-1.5" style="border-color:var(--border)">
-            ${p.replies.map(r=>`<div class="text-xs"><b>${r.author}</b> <span style="color:var(--muted)">${r.handle}</span>: ${r.text}</div>`).join('')}
-          </div>`:''}
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-async function postToBite() {
-  const inp = document.getElementById('biteComposer');
-  const text = inp.value.trim(); if (!text) return;
-  inp.value = '';
-  const u = state.currentUser ? state.users[state.currentUser] : { name:'You', handle:'@guest', avatar:'https://placehold.co/80/261418/f3e8ea?text=Y' };
-  const s = getActiveBite();
-  const post = { id:'p'+Date.now(), author:u.name, handle:u.handle, avatar:u.avatar, text, likes:0, replies:[] };
-  s.posts.unshift(post);
-  renderBite();
-  const cast = state.bots.filter(b => s.botIds.includes(b.id));
-  const responder = cast[Math.floor(Math.random()*cast.length)] || state.bots[0];
-  if (!responder) return;
-  const reply = await callAI(`You are ${responder.name} (${responder.persona}) on Twitter/BITE. Reply in 1 short, messy, lowercase internet-slang tweet matching the user's vibe.`, [{role:'user', text}]);
-  post.replies.push({ author:responder.name, handle:'@'+responder.name.toLowerCase().replace(/\s+/g,'_'), text: reply });
-  saveState(); renderBite();
-}
-async function generateBiteDrama() {
-  const s = getActiveBite();
-  const cast = state.bots.filter(b => s.botIds.includes(b.id));
-  const b1 = cast[Math.floor(Math.random()*cast.length)] || state.bots[0];
-  const b2 = cast.find(x => x.id !== b1?.id) || state.bots[1];
-  if (!b1 || !b2) return showToast('Need at least 2 bots');
-  const txt = await callAI(`You are ${b1.name} (${b1.persona}). Write one dramatic 1-sentence Twitter/TikTok-slang post with a #hashtag.`, [{role:'user', text:'Start drama'}]);
-  const rep = await callAI(`You are ${b2.name} (${b2.persona}). Roast or argue with this tweet in 1 short sentence: "${txt}"`, [{role:'user', text:txt}]);
-  s.posts.unshift({ id:'p'+Date.now(), botId:b1.id, author:b1.name, handle:'@'+b1.name.toLowerCase().replace(/\s+/g,'_'), avatar:b1.avatar, text:txt, likes:0, replies:[{ author:b2.name, handle:'@'+b2.name.toLowerCase().replace(/\s+/g,'_'), text:rep }] });
-  saveState(); renderBite();
-}
-function openBiteCreator() {
-  document.getElementById('biteBotPicker').innerHTML = state.bots.map(b => `
-    <label class="flex items-center gap-2 text-xs p-2 rounded-lg ad-surface-2">
-      <input type="checkbox" value="${b.id}" class="bite-pick" /> ${b.name}
-    </label>
-  `).join('');
-  document.getElementById('biteNewModal').classList.remove('hidden');
-}
-function createBiteSession() {
-  const title = document.getElementById('biteNewTitle').value.trim() || 'New Timeline';
-  const picked = [...document.querySelectorAll('.bite-pick:checked')].map(x => x.value);
-  const botIds = picked.length ? picked : state.bots.slice(0,3).map(b => b.id);
-  const id = 'bite'+Date.now();
-  state.biteSessions.unshift({ id, title, botIds, trends:['#NewEra','#Gossip'], posts:[] });
-  state.activeBiteId = id;
-  saveState(); closeModal('biteNewModal'); renderBite();
-}
-
-function toggleDockMenu() { document.getElementById('dockMenu').classList.toggle('hidden'); }
-function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-function openAuthModal(mode) {
-  switchAuthTab(mode);
-  const banner = document.getElementById('ownerSlotBanner');
-  banner.innerHTML = !state.ownerHandle
-    ? '👑 <b>Owner slot is OPEN</b> — this account will become the FIRST & ONLY Admin.'
-    : `🔒 Owner slot claimed by <b>${state.ownerHandle}</b>.`;
-  document.getElementById('authModal').classList.remove('hidden');
-}
-function switchAuthTab(m) {
-  authMode = m;
-  document.getElementById('authName').classList.toggle('hidden', m === 'signin');
-  document.getElementById('tabSignIn').className = m==='signin' ? 'px-3 py-1.5 rounded-lg text-xs font-bold ad-btn' : 'px-3 py-1.5 rounded-lg text-xs font-bold ad-surface-2';
-  document.getElementById('tabRegister').className = m==='register' ? 'px-3 py-1.5 rounded-lg text-xs font-bold ad-btn' : 'px-3 py-1.5 rounded-lg text-xs font-bold ad-surface-2';
-}
-function submitAuth() {
-  let h = document.getElementById('authHandle').value.trim().toLowerCase();
-  if (!h.startsWith('@')) h = '@' + h;
-  const pass = document.getElementById('authPass').value.trim();
-  const name = document.getElementById('authName').value.trim() || h.slice(1);
-  const err = document.getElementById('authErr');
-  if (h.length < 3 || pass.length < 3) { err.textContent = 'Min 3 chars for handle & password.'; err.classList.remove('hidden'); return; }
-  if (authMode === 'register') {
-    if (state.users[h]) { err.textContent = 'Username already taken.'; err.classList.remove('hidden'); return; }
-    state.users[h] = { handle:h, name, pass, status:'Online', bio:'', avatar:'https://placehold.co/150/261418/f3e8ea?text='+name[0].toUpperCase(), wall:[], strikes:0 };
-    if (!state.ownerHandle) state.ownerHandle = h;
-    state.currentUser = h;
-  } else {
-    if (!state.users[h] || state.users[h].pass !== pass) { err.textContent = 'Wrong handle or password.'; err.classList.remove('hidden'); return; }
-    state.currentUser = h;
-  }
-  err.classList.add('hidden');
-  saveState(); updateDock(); closeModal('authModal');
-  showToast(isOwner() ? 'Welcome, Site Owner 👑' : 'Signed in!');
-}
-function signOut() { state.currentUser = null; saveState(); updateDock(); openView('home'); showToast('Signed out'); }
-function updateDock() {
-  const u = state.currentUser ? state.users[state.currentUser] : null;
-  document.getElementById('dockName').textContent = u ? u.name : 'Guest';
-  document.getElementById('dockStatus').textContent = u ? u.status : 'Not signed in';
-  document.getElementById('dockAvatar').src = u ? u.avatar : 'https://placehold.co/100/261418/f3e8ea?text=?';
-  document.getElementById('dockAuthBtn').classList.toggle('hidden', !!u);
-  document.getElementById('signOutBtn').classList.toggle('hidden', !u);
-  document.getElementById('adminMenuBtn').classList.toggle('hidden', !isOwner());
-}
-
-function openMyProfile() { if (!state.currentUser) return openAuthModal('register'); openView('profile'); }
-function renderProfile() {
-  const u = state.users[state.currentUser]; if (!u) return;
-  const myBots = state.bots.filter(b => b.creator === u.handle);
-  document.getElementById('view-profile').innerHTML = `
-    <div class="ad-card p-4 flex items-center gap-3.5">
-      <img src="${u.avatar}" class="w-16 h-16 rounded-2xl object-cover border" style="border-color:var(--border)"/>
-      <div class="flex-1 min-w-0">
-        <div class="font-black text-lg truncate">${u.name} ${isOwner()?'👑':''}</div>
-        <div class="text-xs" style="color:var(--muted)">${u.handle} · ${u.status}</div>
-        <p class="text-xs mt-1">${u.bio||'No bio yet.'}</p>
-      </div>
-      <button onclick="openEditProfile()" class="px-3 py-1.5 rounded-xl text-xs ad-surface-2">Edit</button>
-    </div>
-    <div class="ad-card p-4 space-y-2">
-      <div class="text-xs font-bold">Wall / Status Update</div>
-      <div class="flex gap-2">
-        <input id="wallInput" type="text" placeholder="Write on your wall..." class="flex-1 px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none"/>
-        <button onclick="postWall()" class="px-4 py-2 text-xs font-bold ad-btn">Post</button>
-      </div>
-      <div class="space-y-2 pt-2">${(u.wall||[]).map(w=>`<div class="p-2.5 rounded-xl text-xs ad-surface-2">${w}</div>`).join('')}</div>
-    </div>
-    <div class="text-xs font-bold">My Bots (${myBots.length}) ${myBots.length>=10?'· Commissions Open':''}</div>
-  `;
-}
-function postWall() {
-  const v = document.getElementById('wallInput').value.trim(); if (!v) return;
-  state.users[state.currentUser].wall.unshift(v);
-  saveState(); renderProfile();
-}
-function openEditProfile() {
-  if (!state.currentUser) return openAuthModal('register');
-  const u = state.users[state.currentUser];
-  document.getElementById('editAvatarPreview').src = u.avatar;
-  document.getElementById('editDisplayName').value = u.name;
-  document.getElementById('editStatusText').value = u.status;
-  document.getElementById('editBioText').value = u.bio;
-  document.getElementById('editProfileModal').classList.remove('hidden');
-}
-function handleAvatarUpload(e) {
-  const f = e.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { document.getElementById('editAvatarPreview').src = r.result; };
-  r.readAsDataURL(f);
-}
-function saveProfileEdits() {
-  const u = state.users[state.currentUser];
-  u.avatar = document.getElementById('editAvatarPreview').src;
-  u.name = document.getElementById('editDisplayName').value.trim() || u.name;
-  u.status = document.getElementById('editStatusText').value.trim() || 'Online';
-  u.bio = document.getElementById('editBioText').value.trim();
-  saveState(); updateDock(); closeModal('editProfileModal'); renderProfile(); showToast('Profile saved');
-}
-
-function renderHumans() {
-  document.getElementById('view-humans').innerHTML = `
-    <div class="ad-card p-4 space-y-2">
-      <div class="font-bold text-sm">Support & Commissions</div>
-      <button onclick="openHumanChat('support','Support (Site Owner)')" class="w-full p-3 rounded-xl text-left text-sm ad-surface-2 flex justify-between">
-        <span>🛟 Support Inbox</span><span class="text-xs" style="color:var(--muted)">Direct to Owner</span>
-      </button>
-      <button onclick="openHumanChat('commission','Commission Desk')" class="w-full p-3 rounded-xl text-left text-sm ad-surface-2 flex justify-between">
-        <span>🎨 Commissions (10+ Bots Creators)</span><span class="text-xs" style="color:var(--muted)">Open</span>
-      </button>
-    </div>
-  `;
-}
-function openHumanChat(key, title) {
-  currentHumanKey = key;
-  if (!state.humanChats[key]) state.humanChats[key] = [];
-  document.getElementById('humanChatTitle').textContent = title;
-  renderHumanMsgs();
-  document.getElementById('fs-human').classList.remove('hidden');
-}
-function renderHumanMsgs() {
-  const box = document.getElementById('humanMessages');
-  box.innerHTML = (state.humanChats[currentHumanKey]||[]).map(m => `
-    <div class="p-3 rounded-xl text-sm ad-surface-2"><div class="text-[11px] font-bold mb-0.5" style="color:var(--muted)">${m.from}</div>${m.text}</div>
-  `).join('');
-}
-function sendHumanMsg() {
-  const inp = document.getElementById('humanInput');
-  const text = inp.value.trim(); if (!text) return;
-  inp.value = '';
-  state.humanChats[currentHumanKey].push({ from: state.currentUser || 'Guest', text, ts:Date.now() });
-  saveState(); renderHumanMsgs();
-}
-
-function openBotCreator() {
-  selectedTraits = [];
-  document.getElementById('simsTraitsList').innerHTML = SIMS_TRAITS.map(t =>
-    `<button type="button" onclick="this.classList.toggle('ad-btn');toggleTrait('${t}')" class="px-2.5 py-1 rounded-lg text-xs ad-surface">${t}</button>`
-  ).join('');
-  document.getElementById('botModal').classList.remove('hidden');
-}
-function toggleTrait(t) {
-  if (selectedTraits.includes(t)) selectedTraits = selectedTraits.filter(x => x !== t);
-  else selectedTraits.push(t);
-}
-function saveNewBot() {
-  const name = document.getElementById('cbName').value.trim(); if (!name) return showToast('Name required');
-  const bot = {
-    id:'b'+Date.now(), name,
-    short: document.getElementById('cbShort').value.trim() || 'Custom bot',
-    tags: (document.getElementById('cbTags').value.trim() || '#oc').split(/\s+/),
-    avatar: document.getElementById('cbAvatar').value.trim() || 'https://placehold.co/400x500/261418/f3e8ea?text='+encodeURIComponent(name),
-    greeting: document.getElementById('cbGreeting').value.trim() || '*Looks at you quietly.*',
-    persona: document.getElementById('cbPersona').value.trim() + ' Favs: ' + document.getElementById('cbFavs').value + ' Catchphrases: ' + document.getElementById('cbCatch').value,
-    traits: selectedTraits,
-    isPublic: document.getElementById('cbPublic').checked,
-    creator: state.currentUser || '@guest', views:0, likes:0, likedBy:[], created: new Date().toISOString().slice(0,10)
-  };
-  state.bots.unshift(bot);
-  saveState(); closeModal('botModal'); renderHomeFeed(); showToast('Bot created!');
-}
-
-function renderSettings() {
-  const isVip = state.currentUser && (isOwner() || state.vipHandles.includes(state.currentUser));
-  document.getElementById('view-settings').innerHTML = `
-    <div class="ad-card p-4 space-y-3">
-      <div class="font-bold text-sm">Appearance & Language</div>
-      <div class="grid grid-cols-2 gap-2">
-        <select onchange="applyTheme(this.value)" class="px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none">
-          <option value="crimson" ${state.theme==='crimson'?'selected':''}>Crimson Dark (Default)</option>
-          <option value="obsidian" ${state.theme==='obsidian'?'selected':''}>Obsidian</option>
-          <option value="forest" ${state.theme==='forest'?'selected':''}>Forest</option>
-          <option value="paper" ${state.theme==='paper'?'selected':''}>Paper Light</option>
-        </select>
-        <select onchange="applyLanguage(this.value)" class="px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none">
-          ${Object.keys(I18N).map(l=>`<option value="${l}" ${state.lang===l?'selected':''}>${l.toUpperCase()}</option>`).join('')}
-        </select>
-      </div>
-    </div>
-    <div class="ad-card p-4 space-y-3">
-      <div class="font-bold text-sm">AI Engine & Roleplay Tuning</div>
-      <div class="text-xs" style="color:var(--muted)">Daily Limit: ${isVip ? '∞ VIP Unlimited' : `${state.usageToday} / ${state.dailyLimit}`}</div>
-      <select id="setProv" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none">
-        <option value="gemini" ${state.ai.provider==='gemini'?'selected':''}>Google Gemini API</option>
-        <option value="openrouter" ${state.ai.provider==='openrouter'?'selected':''}>OpenRouter API</option>
-      </select>
-      <input id="setKey" type="password" value="${state.ai.apiKey}" placeholder="API Key (Gemini or OpenRouter)" class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none" />
-      <textarea id="setPersona" rows="2" placeholder="Your RP Persona..." class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none">${state.ai.persona}</textarea>
-      <textarea id="setMemory" rows="2" placeholder="Memory (facts bots should know about you)..." class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none">${state.ai.memory}</textarea>
-      <textarea id="setStyle" rows="2" placeholder="How bots should talk to you..." class="w-full px-3 py-2 rounded-xl text-sm ad-surface-2 outline-none">${state.ai.style}</textarea>
-      <button onclick="saveAiSettings()" class="w-full py-2.5 text-sm font-bold ad-btn">Save AI Settings</button>
-    </div>
-    <button onclick="clearAllRpChats()" class="w-full py-2.5 rounded-xl text-xs font-bold text-red-400 ad-surface-2">Clear All Chats</button>
-    <p class="text-center text-xs pt-4 pb-6" style="color:var(--muted)">made by lundgren, don't try to find me please! jokes, always open to your feedbacks and help!</p>
-  `;
-}
-function clearAllRpChats() {
-  if (confirm('Clear all RP chats?')) {
-    state.rpChats = {}; saveState(); renderActiveChats(); showToast('Chats cleared');
-  }
-}
-function saveAiSettings() {
-  state.ai.provider = document.getElementById('setProv').value;
-  state.ai.apiKey = document.getElementById('setKey').value.trim();
-  state.ai.persona = document.getElementById('setPersona').value.trim();
-  state.ai.memory = document.getElementById('setMemory').value.trim();
-  state.ai.style = document.getElementById('setStyle').value.trim();
-  saveState(); showToast('AI settings saved');
-}
-
-function copyBugReport() {
-  const txt = state.errorLog.join('\n') || 'No errors logged.';
-  navigator.clipboard?.writeText(txt).then(() => showToast('Bug report copied!')).catch(() => showToast('Copy failed'));
-}
-function toggleBrandName() {
-  state.brand = state.brand === 'Appleday' ? 'Lundrenland' : 'Appleday';
-  document.getElementById('siteBrandName').textContent = state.brand;
-  saveState(); renderAdmin();
-}
-function saveVipList() {
-  state.vipHandles = document.getElementById('vipInput').value.split(',').map(x => x.trim()).filter(Boolean);
-  saveState(); showToast('VIPs updated');
-}
-function renderAdmin() {
-  if (!isOwner()) return openView('home');
-  document.getElementById('view-admin').innerHTML = `
-    <div class="ad-card p-4 space-y-3">
-      <div class="font-bold text-sm">👑 Owner Control Center (${state.ownerHandle})</div>
-      <div class="flex gap-2">
-        <button onclick="toggleBrandName()" class="px-3 py-2 rounded-xl text-xs ad-surface-2">Brand: ${state.brand}</button>
-        <button onclick="copyBugReport()" class="px-3 py-2 rounded-xl text-xs ad-btn">Copy Bug Report</button>
-      </div>
-      <div class="text-xs font-bold pt-2">VIP Unlimited Whitelist (comma-separated @handles)</div>
-      <div class="flex gap-2">
-        <input id="vipInput" value="${state.vipHandles.join(', ')}" placeholder="@friend1, @friend2" class="flex-1 px-3 py-2 rounded-xl text-xs ad-surface-2 outline-none"/>
-        <button onclick="saveVipList()" class="px-3 py-2 text-xs font-bold ad-btn">Save</button>
-      </div>
-      <div class="text-xs font-bold pt-2">Manage Bots (${state.bots.length})</div>
-      <div class="space-y-1.5 max-h-60 overflow-y-auto">
-        ${state.bots.map(b => `
-          <div class="flex items-center justify-between gap-2 p-2 rounded-xl ad-surface-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-bold truncate">${b.name}</div>
-              <div style="color:var(--muted)">${b.creator} · 👁 ${b.views||0} · ♥ ${b.likes||0}</div>
-            </div>
-            <button onclick="deleteBot('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-700 text-white font-semibold shrink-0">Delete</button>
-          </div>
-        `).join('') || '<div class="text-xs" style="color:var(--muted)">No bots yet.</div>'}
-      </div>
-      <div class="text-xs font-bold pt-2">Live Repair Log</div>
-      <pre class="text-[11px] p-2.5 rounded-xl ad-surface-2 overflow-x-auto">${state.errorLog.join('\n') || 'No errors logged.'}</pre>
-    </div>
-  `;
-}
-
-window.addEventListener('DOMContentLoaded', () => {
+// ==================== BOOT ====================
+window.addEventListener('DOMContentLoaded', async () => {
   applyTheme(state.theme);
   applyLanguage(state.lang);
-  document.getElementById('siteBrandName').textContent = state.brand;
-  updateDock();
-  renderHomeFeed();
-  renderActiveChats();
   lucide.createIcons();
+
+  await syncCloud(true);
+  recordRealVisit();
+
+  // Gentle auto-refresh from Firebase every 12s while tab is active
+  setInterval(() => {
+    if (!document.hidden && ['home','juice','human-dm','notifications','admin'].includes(currentView)) {
+      syncCloud(true);
+    }
+  }, 12000);
+
   setTimeout(() => {
-    document.getElementById('splashScreen').classList.add('hidden');
+    const sp = document.getElementById('splashScreen');
+    sp.style.opacity = '0';
+    setTimeout(() => sp.classList.add('hidden'), 280);
     if (!sessionStorage.getItem('ad_captcha_ok')) {
-      document.getElementById('captchaScreen').classList.remove('hidden');
-      document.getElementById('captchaScreen').classList.add('flex');
+      const cap = document.getElementById('captchaScreen');
+      cap.classList.remove('hidden');
+      cap.classList.add('flex');
       generateCaptcha();
     }
-  }, 1400);
+  }, 1050);
 });
 </script>
 </body>
